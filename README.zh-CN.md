@@ -40,7 +40,7 @@
   </picture>
 </a>
 
-[看 70 秒录屏](https://github.com/wangguode/document-intelligence-showcase/blob/main/media/Walkthrough.mp4) · [解析、检索与引用](https://github.com/wangguode/document-intelligence-showcase/blob/main/architecture.md) · [复算样例](https://github.com/wangguode/document-intelligence-showcase/tree/main/examples)
+[在线试用文档检索与引用](https://traceleaf-lab.pages.dev/) · [看 70 秒录屏](https://github.com/wangguode/document-intelligence-showcase/blob/main/media/Walkthrough.mp4) · [解析、检索与引用](https://github.com/wangguode/document-intelligence-showcase/blob/main/architecture.md) · [复算样例](https://github.com/wangguode/document-intelligence-showcase/tree/main/examples)
 
 ### StatementFlow AI：余额没错，流水却少了两笔
 

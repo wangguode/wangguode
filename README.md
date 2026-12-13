@@ -38,7 +38,7 @@ A manager spends two nights in Shanghai. What’s the limit for lodging and thre
   </picture>
 </a>
 
-[Watch the 70-second demo](https://github.com/wangguode/document-intelligence-showcase/blob/main/media/Walkthrough.mp4) · [Follow the retrieval steps](https://github.com/wangguode/document-intelligence-showcase/blob/main/architecture.md) · [Check the math](https://github.com/wangguode/document-intelligence-showcase/tree/main/examples)
+[Try the citation lab](https://traceleaf-lab.pages.dev/) · [Watch the 70-second demo](https://github.com/wangguode/document-intelligence-showcase/blob/main/media/Walkthrough.mp4) · [Follow the retrieval steps](https://github.com/wangguode/document-intelligence-showcase/blob/main/architecture.md) · [Check the math](https://github.com/wangguode/document-intelligence-showcase/tree/main/examples)
 
 ### StatementFlow AI · When a correct balance hides missing rows
 
