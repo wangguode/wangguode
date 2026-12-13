@@ -11,6 +11,8 @@
 - **工程方向**：全双工实时语音网关（8 kHz RTP / FreeSWITCH）、编码智能体的 Harness 架构、确定性金融对账引擎。
 - **技术专著**：著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社）。
 
+**在做智能客服？** 可以先[查一笔 1,560 元的报销依据](https://traceleaf-lab.pages.dev/work/)，或[听听来电人插话时，机器人什么时候停下来](https://hardcall.statementflow.win)。想做小范围验证，欢迎[发邮件](mailto:hello@statementflow.win?subject=Support%20pilot%20%7C%20GitHub-CN)描述一个答错的例子和预期结果，请用虚构数据。
+
 ## TERRA-OASIS：世界模型如何记住空间？
 
 绕着马特洪峰飞一圈，山脊一度被山体挡住。**等你飞回来，它还在原来的位置吗？** 地形引擎可以按坐标重新读取高程数据。换成逐帧生成画面的世界模型，它需要记住什么，才能让你看到同一座山？
@@ -19,17 +21,9 @@
 
 [查看项目源码](https://github.com/wangguode/terra-world-travel)
 
-## 工程案例
+## 智能客服：文档问答与实时语音
 
-### HardCall：对方插话了，机器人还会说多久？
-
-来电人打断保险报案电话的开场白，问拖车派出去了没有。只听一遍，你能听清编号 **4819** 吗？两段预录音频里，机器人停下来的时间不同。图中的数字是演示参数，不是线上延迟实测值。
-
-[![两组通话波形对比，左边能看到双方声音重叠，右边很快停止播放](./assets/voice.png)](https://hardcall.statementflow.win)
-
-[听两段通话](https://hardcall.statementflow.win) · [浏览器端源码](https://github.com/wangguode/hardcall) · [RTP 实验](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein)
-
-### 文档问答：点开引用，核对原文
+### Traceleaf：点开引用，核对原文
 
 经理去上海出差，住两晚，算三天餐补，最多能报多少？按演示里的差旅制度，答案是 **1,560 元**。点开引用，找到第 2.2 节的经理一行：住宿每晚 600 元，餐补每天 120 元。
 
@@ -40,9 +34,19 @@
   </picture>
 </a>
 
-[在线试用文档检索与引用](https://traceleaf-lab.pages.dev/) · [看 70 秒录屏](https://github.com/wangguode/document-intelligence-showcase/blob/main/media/Walkthrough.mp4) · [解析、检索与引用](https://github.com/wangguode/document-intelligence-showcase/blob/main/architecture.md) · [复算样例](https://github.com/wangguode/document-intelligence-showcase/tree/main/examples)
+[搜索英文字幕并跳转录屏](https://traceleaf-lab.pages.dev/work/) · [在线试用文档检索与引用](https://traceleaf-lab.pages.dev/) · [看 70 秒录屏](https://github.com/wangguode/document-intelligence-showcase/blob/main/media/Walkthrough.mp4) · [解析、检索与引用](https://github.com/wangguode/document-intelligence-showcase/blob/main/architecture.md) · [复算样例](https://github.com/wangguode/document-intelligence-showcase/tree/main/examples)
 
-### StatementFlow AI：余额没错，流水却少了两笔
+### HardCall：对方插话了，机器人还会说多久？
+
+来电人打断保险报案电话的开场白，问拖车派出去了没有。只听一遍，你能听清编号 **4819** 吗？两段预录音频里，机器人停下来的时间不同。图中的数字是演示参数，不是线上延迟实测值。
+
+[![两组通话波形对比，左边能看到双方声音重叠，右边很快停止播放](./assets/voice.png)](https://hardcall.statementflow.win)
+
+[听两段通话](https://hardcall.statementflow.win) · [浏览器端源码](https://github.com/wangguode/hardcall) · [RTP 实验](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein)
+
+## 独立工具：StatementFlow AI
+
+### 余额没错，流水却少了两笔
 
 我在一份模拟账单里去掉了两笔交易：一笔 800 美元的收入，一笔等额支出。期末余额仍然分毫不差，收入却少算了 **800 美元**。拿原始记录逐行核对，才发现第 3、4 行都漏了。
 
@@ -50,9 +54,9 @@
 
 [复现实验](./cases/statement.md) · [在线使用](https://statementflow.win) · [项目源码](https://github.com/wangguode/statementflow-ai)
 
-## 开源实验与工具
+## 公开实验与工具
 
-- **[知枢智能体](https://github.com/wangguode/zhishu-agent)**：在 Spring Boot 工作台里跟踪一次工具调用，查看审批、代码差异和测试结果。[Python 实验](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py)演示了如何用测试发现限流器把未来的请求也算了进去。
+- **[知枢智能体](https://github.com/wangguode/zhishu-agent)**：[在浏览器里对比三版限流规则](https://traceleaf-lab.pages.dev/work/zhishu/)。[Python 实验](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py)演示了如何用测试发现限流器把未来的请求也算了进去。
 - **[语音智能体实验室](https://github.com/wangguode/ai-agent-voice)**：研究 FreeSWITCH、RTP 音频处理和来电打断。
 - **[LaunchPulse](https://github.com/wangguode/launchpulse)**：跟踪软件项目的分发渠道和外链状态。[在线工作台](https://pulse.statementflow.win)
 
