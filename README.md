@@ -17,6 +17,8 @@ Fly around the Matterhorn, lose sight of a ridge, then turn back. **Does the rid
 
 I built [a 3D Earth explorer](https://terra.statementflow.win) with satellite imagery and elevation data. Alongside it, I keep an [interactive map of world model papers](https://terra.statementflow.win/research) on video prediction, 3D reconstruction and planning.
 
+**When should a model forget an old route?** In [TERRA 085](https://terra.statementflow.win/research/rollouts), I changed two routes in each of 64 synthetic worlds. With noisy labels and fresh observations, prioritizing recent evidence raised the share of fully correct 16-step paths from **52.25% to 77.73%**. Without new observations, the advantage disappeared.
+
 [Explore the source code](https://github.com/wangguode/terra-world-travel)
 
 ## Customer support · Documents and voice

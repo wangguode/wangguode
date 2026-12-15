@@ -19,6 +19,8 @@
 
 我在 [TERRA-OASIS](https://terra.statementflow.win) 里用卫星影像和高程数据搭建了一个可以自由飞行的三维地球。围绕这个问题，我还整理了一张[世界模型文献图谱](https://terra.statementflow.win/research)，可以沿着视频预测、三维重建和规划这几条线索读下去。
 
+**模型什么时候该忘掉旧路线？** 在 [TERRA 085](https://terra.statementflow.win/research/rollouts) 中，我让 64 个合成环境各有两条路线改道。在标签有噪声、改道后重新探索的条件下，优先采纳近期证据，让 16 步全部预测正确的路径占比从 **52.25% 提升到 77.73%**。如果改道后没有新观测，这个优势就消失了。
+
 [查看项目源码](https://github.com/wangguode/terra-world-travel)
 
 ## 智能客服：文档问答与实时语音
