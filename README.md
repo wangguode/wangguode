@@ -9,30 +9,43 @@ I study spatial memory in world models and build tools for checking financial da
 
 Author of *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsinghua University Press).
 
-## TERRA-OASIS · World models and spatial memory
+**Try on Cloudflare** · [Check a statement](https://statementflow.win/tools/ofx-qbo-to-csv) · [Fly the Alps](https://terra.statementflow.win/?flight=matterhorn) · [Channel report](https://pulse.statementflow.win/report?id=demo-acmeflow) · [Coding lab](https://traceleaf-lab.pages.dev/work/zhishu/)
 
-Fly around the Matterhorn, lose sight of a ridge, then turn back. **Does the ridge reappear where you left it?** A terrain renderer can look up the same coordinates again. What does a generative world model need to remember to do the same?
+## TERRA-OASIS · Spatial memory
 
-I built [a 3D Earth explorer](https://terra.statementflow.win) with satellite imagery and elevation data. Alongside it, I keep an [interactive map of world model papers](https://terra.statementflow.win/research) on video prediction, 3D reconstruction and planning.
+[Fly around the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) until a ridge disappears behind the peak. When you turn back, what puts the ridge in the right place? This viewer uses satellite imagery and elevation data. A generative model has a different problem: what must it remember?
 
-**When should a model forget an old route?** In [TERRA 085](https://terra.statementflow.win/research/rollouts), I changed two routes in each of 64 synthetic worlds. With noisy labels and fresh observations, prioritizing recent evidence raised the share of fully correct 16-step paths from **52.25% to 77.73%**. Without new observations, the advantage disappeared.
+[![TERRA terrain viewer above the Matterhorn, with flight controls and elevation](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
 
-[Explore the source code](https://github.com/wangguode/terra-world-travel)
+**When should a model forget an old route?** In [Experiment 085](https://terra.statementflow.win/research/rollouts), I changed two routes in each of 64 synthetic worlds. With noisy labels and fresh observations, prioritizing recent evidence over pooled votes raised the share of fully correct 16-step paths from **52.25% to 77.73%**. Without new observations, it scored 0.15 percentage points lower than pooled votes.
 
-## Independent tool · StatementFlow AI
+[![Experiment 085: 1,592 of 2,048 paths correct with recent evidence first, versus 1,070 with pooled votes](./assets/terra-085.png)](https://terra.statementflow.win/research/rollouts)
 
-### When a correct balance hides missing rows
+[Compare four conditions](https://terra.statementflow.win/research/rollouts) · [World model papers](https://terra.statementflow.win/research) · [TERRA on GitHub](https://github.com/wangguode/terra-world-travel)
 
-I removed two entries from a four-row test statement: a deposit and a withdrawal of USD 800 each. The closing balance still matched, but reported deposits were **USD 800 short**. A separate row-by-row check flagged lines 3 and 4.
+## StatementFlow AI · Check the rows before exporting
 
-[![Synthetic reconciliation test: the balance passes, but two source rows are missing](./assets/ledger.png)](./cases/statement.md)
+**A statement can lose two rows and still balance.** In [a four-row test](./cases/statement.md), I dropped a deposit and a withdrawal of USD 800 each. The closing balance matched, but deposits were USD 800 short.
 
-[Reproduce the test](./cases/statement.md) · [Try StatementFlow](https://statementflow.win) · [Source code](https://github.com/wangguode/statementflow-ai)
+[Open the converter](https://statementflow.win/tools/ofx-qbo-to-csv) and choose **Try a sample**. This separate five-row QBO example lets you check the dates, amounts and totals before exporting a QuickBooks, Xero or standard CSV. The file stays in your browser.
 
-## Engineering tools and experiments
+[![StatementFlow: five sample transactions checked against Example.qbo before CSV export](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
 
-- **[Zhishu · Coding lab](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py)** — A runnable counterexample catches a rate limiter that counts requests from the future.
-- **[LaunchPulse](https://github.com/wangguode/launchpulse)** — Tools I use to check how people find software projects. [Open the dashboard](https://pulse.statementflow.win).
+[Statement workspace](https://statementflow.win/#workbench) · [Reproduce the missing rows](./cases/statement.md) · [StatementFlow on GitHub](https://github.com/wangguode/statementflow-ai)
+
+## LaunchPulse · Which channels lead to conversions?
+
+[Build a tagged link](https://pulse.statementflow.win/tools/channel-links) using StatementFlow as the landing page. In the [30-day sample report](https://pulse.statementflow.win/report?id=demo-acmeflow), switch between clicks, conversions and revenue. The figures are illustrative, not customer results.
+
+[![LaunchPulse sample report with a daily trend and clicks by channel, using simulated data](./assets/launchpulse-report.png)](https://pulse.statementflow.win/report?id=demo-acmeflow)
+
+[LaunchPulse on GitHub](https://github.com/wangguode/launchpulse)
+
+## Zhishu · Can an agent verify its own fix?
+
+It’s second 100. Why did the rate limiter count a request from second 105? [Drag the request along the timeline](https://traceleaf-lab.pages.dev/work/zhishu/) and compare the first patch with the final rule. [Run the Python test](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py).
+
+[![Zhishu Lab 08: the first patch passes two tests but counts a future request](./assets/zhishu-08.png)](https://traceleaf-lab.pages.dev/work/zhishu/)
 
 ## Writing and contact
 

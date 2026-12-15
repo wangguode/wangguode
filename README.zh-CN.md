@@ -9,30 +9,43 @@
 
 著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社）。
 
+**Cloudflare 在线体验** · [账单核对](https://statementflow.win/tools/ofx-qbo-to-csv) · [飞越阿尔卑斯山](https://terra.statementflow.win/?flight=matterhorn) · [渠道报表](https://pulse.statementflow.win/report?id=demo-acmeflow) · [编码实验](https://traceleaf-lab.pages.dev/work/zhishu/)
+
 ## TERRA-OASIS：世界模型如何记住空间？
 
-绕着马特洪峰飞一圈，山脊一度被山体挡住。**等你飞回来，它还在原来的位置吗？** 地形引擎可以按坐标重新读取高程数据。换成逐帧生成画面的世界模型，它需要记住什么，才能让你看到同一座山？
+[绕马特洪峰飞一圈](https://terra.statementflow.win/?flight=matterhorn)，让山脊暂时消失在山峰背后。转回来时，它为什么还在原来的位置？这里的三维地球可以按坐标读取卫星影像和高程数据。换成逐帧生成画面的世界模型，它得记住什么？
 
-我在 [TERRA-OASIS](https://terra.statementflow.win) 里用卫星影像和高程数据搭建了一个可以自由飞行的三维地球。围绕这个问题，我还整理了一张[世界模型文献图谱](https://terra.statementflow.win/research)，可以沿着视频预测、三维重建和规划这几条线索读下去。
+[![TERRA 马特洪峰上空的卫星影像、地形与飞行仪表](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
 
-**模型什么时候该忘掉旧路线？** 在 [TERRA 085](https://terra.statementflow.win/research/rollouts) 中，我让 64 个合成环境各有两条路线改道。在标签有噪声、改道后重新探索的条件下，优先采纳近期证据，让 16 步全部预测正确的路径占比从 **52.25% 提升到 77.73%**。如果改道后没有新观测，这个优势就消失了。
+**模型什么时候该忘掉旧路线？** 在[实验 085](https://terra.statementflow.win/research/rollouts) 中，我让 64 个合成环境各有两条路线改道。标签带有噪声时，如果改道后重新探索，优先采纳近期证据比汇总所有观测投票更有效：16 步全对的路径占比从 **52.25% 提升到 77.73%**。如果没有新观测，反而低了 0.15 个百分点。
 
-[查看项目源码](https://github.com/wangguode/terra-world-travel)
+[![实验 085：2,048 条路径中，近期证据优先预测全对 1,592 条，汇总投票全对 1,070 条](./assets/terra-085.png)](https://terra.statementflow.win/research/rollouts)
 
-## 独立工具：StatementFlow AI
+[对比四组实验条件](https://terra.statementflow.win/research/rollouts) · [世界模型文献图谱](https://terra.statementflow.win/research) · [TERRA 仓库](https://github.com/wangguode/terra-world-travel)
 
-### 余额没错，流水却少了两笔
+## StatementFlow AI：导出前，先核对每一笔流水
 
-我在一份模拟账单里去掉了两笔交易：一笔 800 美元的收入，一笔等额支出。期末余额仍然分毫不差，收入却少算了 **800 美元**。拿原始记录逐行核对，才发现第 3、4 行都漏了。
+**余额没错，流水却少了两笔。** 我在[四笔流水的独立实验](./cases/statement.md)中删掉了一笔 800 美元的收入和一笔等额支出。期末余额分毫不差，收入却少算了 800 美元。
 
-[![独立测试：余额校验通过，逐行检查提示核对第 3、4 行](./assets/ledger.png)](./cases/statement.md)
+打开[转换工具](https://statementflow.win/tools/ofx-qbo-to-csv)，点击 **Try a sample**。下图是另一份含五笔交易的 QBO 样例。你可以在浏览器里逐笔核对日期、金额和收支总额，再导出 QuickBooks、Xero 或标准 CSV，文件无需上传。
 
-[复现实验](./cases/statement.md) · [在线使用](https://statementflow.win) · [项目源码](https://github.com/wangguode/statementflow-ai)
+[![StatementFlow 在线工具：Example.qbo 中的五笔示例交易已完成核对，可选择三种 CSV 格式](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
 
-## 工程工具与实验
+[账单工作台](https://statementflow.win/#workbench) · [复现漏行实验](./cases/statement.md) · [StatementFlow 仓库](https://github.com/wangguode/statementflow-ai)
 
-- **[知枢 · 编码实验](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py)**：用一个可运行的反例，检查限流器是否把未来的请求也计入当前窗口。
-- **[LaunchPulse](https://github.com/wangguode/launchpulse)**：跟踪软件项目的分发渠道和外链状态。[在线工作台](https://pulse.statementflow.win)
+## LaunchPulse：哪些渠道带来了转化？
+
+用 StatementFlow 做落地页，[生成一条带渠道标记的链接](https://pulse.statementflow.win/tools/channel-links)。打开[近 30 天示例报表](https://pulse.statementflow.win/report?id=demo-acmeflow)，切换查看点击、转化和收入趋势。图中为模拟数据，不代表实际营收。
+
+[![LaunchPulse 示例报表：模拟数据的每日趋势和渠道点击分布](./assets/launchpulse-report.png)](https://pulse.statementflow.win/report?id=demo-acmeflow)
+
+[LaunchPulse 仓库](https://github.com/wangguode/launchpulse)
+
+## 知述：智能体能验证自己的修复吗？
+
+现在是第 100 秒，限流器为什么把第 105 秒的请求也算了进去？[拖动时间轴上的请求](https://traceleaf-lab.pages.dev/work/zhishu/)，对比第一次修复和最终规则，也可以[在本地运行 Python 测试](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py)。
+
+[![知述实验 08：第一次修复通过两项测试，但仍然误计未来的请求](./assets/zhishu-08.png)](https://traceleaf-lab.pages.dev/work/zhishu/)
 
 ## 技术写作
 
