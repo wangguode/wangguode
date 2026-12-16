@@ -3,65 +3,62 @@
   <img width="100%" src="./assets/terra-desktop.jpg" alt="Wang Guo 王果 · AI Systems Engineering · World Models &amp; Spatial Intelligence · TERRA-OASIS">
 </picture>
 
-[English](./README.md) · [世界模型](https://terra.statementflow.win/) · [对账实验](./cases/statement.md) · [知乎](https://www.zhihu.com/people/wang-guo-ha-53) · [邮件](mailto:hello@statementflow.win)
+[English](./README.md) · [世界模型](#terra-oasis--机器人运动预测) · [语音与智能体](#voiceagent--hardcall) · [独立产品](#独立产品) · [技术写作](#技术写作) · [邮件](mailto:hello@statementflow.win)
 
-我研究机器人运动预测，也做金融数据核对工具。我喜欢从原始记录出发，找出夹爪从哪一帧开始偏离预测，或是哪笔流水让账单对不上。
+我是**王果**。我研究世界模型，关注机器人执行一个动作后，接下来会发生什么。我也做实时语音系统，研究怎样验证智能体给出的答案和执行结果。
 
-著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社）。
+著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社）。在[工程笔记](https://github.com/wangguode/ai-agent-voice)里，我把语音打断和智能体运行机制拆成了可以动手跑的实验。
 
-**Cloudflare 在线体验** · [真机回放](https://terra.statementflow.win/) · [账单核对](https://statementflow.win/tools/ofx-qbo-to-csv) · [渠道报表](https://pulse.statementflow.win/report?id=demo-acmeflow) · [zhishu](https://traceleaf-lab.pages.dev/chat/zhishu/) · [Traceleaf](https://traceleaf-lab.pages.dev/chat/rag/)
+## TERRA-OASIS · 机器人运动预测
 
-## TERRA-OASIS：面向 VLA 研究的真机运动预测
+**把预测时间从一帧拉长到半秒，表现更好的方法会变吗？** 我在 PBench-Real 的四段真机记录上对比了两种固定规则，为视觉语言动作模型（VLA）研究建立参照。这次实验没有运行 VLA 模型。
 
-**半秒后，夹爪会在哪里？** 打开四段 PBench-Real 真机录像，把预测步长从 1 帧切到 15 帧，对比「保持不动」和「跟随指令」，再跳到误差最大的那一帧。录像来自真机，两种预测都使用固定规则，没有在线运行 VLA 模型。
+<table>
+<tr>
+<td width="50%"><a href="https://terra.statementflow.win/"><img src="./assets/terra-089.jpg" alt="TERRA 真机积木分拣回放与夹爪运动预测误差"></a></td>
+<td width="50%"><strong>积木分拣 · 夹爪平均终点误差</strong><p><strong>下一帧</strong> · 保持原位更准，误差少约 1.69 毫米。</p><p><strong>半秒后</strong> · 跟随指令反超，误差少约 24.04 毫米。</p><a href="https://terra.statementflow.win/#method">误差是怎么算的？</a></td>
+</tr>
+</table>
 
-[![TERRA 真机积木分拣、夹爪坐标和预测误差曲线](./assets/terra-089.jpg)](https://terra.statementflow.win/)
+[真机回放与导出](https://terra.statementflow.win/) · [计分代码](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089) · [团队评估](https://terra.statementflow.win/#teams)
 
-[回放并导出 CSV](https://terra.statementflow.win/) · [计分代码](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089) · [团队评估](https://terra.statementflow.win/#teams)
+<details><summary>实验方法与早期研究</summary>
 
-<details><summary>早期研究与三维地球</summary>
+四段轨迹共 1,707 帧。以积木分拣为例，保持原位与跟随指令的平均终点误差，预测下一帧时分别是 2.57 和 4.26 毫米，预测半秒后分别是 36.16 和 12.12 毫米。积木分拣的半秒预测使用 550 个相互重叠的窗口，不等于做了 550 次独立实验。
 
 [空间记忆](https://terra.statementflow.win/research/rollouts#sampling) · [DreamerV3 与 PPO](https://terra.statementflow.win/research/dreamer) · [马特洪峰飞行](https://terra.statementflow.win/?flight=matterhorn)
 
 </details>
 
-## StatementFlow AI：导出前，先核对每一笔流水
+## VoiceAgent · HardCall
 
-**余额没错，流水却少了两笔。** 我在[四笔流水的独立实验](./cases/statement.md)中删掉了一笔 800 美元的收入和一笔等额支出。期末余额分毫不差，收入却少算了 800 美元。
+来电人打断了开场白，问拖车派出去没有。听一遍，你能听清编号 **4819** 吗？在 8 kHz RTP 语音网关里，即使已经识别到用户插话，播放队列里剩下的语音仍可能盖住这四个数字。
 
-打开[账单工作台](https://statementflow.win/#workbench)，点击 **Open sample** 查看全部八笔示例流水。下图是另一份合成账单：期末余额比复算结果少 20 美元。导出 Excel 后，可以在 Transactions 表里逐笔核对，在 Reconciliation 表里检查余额差额。
+[![HardCall 两组通话波形，左侧重叠 920 毫秒，右侧约 52 毫秒停止播放](./assets/voice.png)](https://hardcall.statementflow.win/#enterprise-b2b)
 
-[![StatementFlow 账单工作台：合成账单的期末余额比复算结果少 20 美元](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
+[听两段通话](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP 实验](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · [浏览器端源码](https://github.com/wangguode/hardcall)
 
-[转换 OFX、QFX 或 QBO 文件](https://statementflow.win/tools/ofx-qbo-to-csv)时，点击 **Try a sample**，可以用另一份五笔示例核对日期、收支和总额，再导出 QuickBooks、Xero 或标准 CSV。文件无需上传。
+图中的时间是两段预录样例的演示参数，不是线上通话延迟实测值。
 
-[![StatementFlow 在线工具：Example.qbo 中的五笔示例交易已完成核对，可选择三种 CSV 格式](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
+## zhishu 与 Traceleaf · 如何核对一个回答？
 
-**03/04 是哪一天？** [在 CSV 导入工具中核对日期](https://statementflow.win/tools/quickbooks-csv-fixer)。无法确定月、日顺序时，先查原账单再选；两笔同日同额的付款默认都保留。
+<table>
+<tr>
+<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · 个人助手</strong><p>为什么限流器算进了未来的请求？拨动时钟，<a href="https://traceleaf-lab.pages.dev/work/zhishu/">验证修复</a>。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf</a> · 知识库问答</strong><p>18:00 整取消预订还免费吗？点开引用，核对原文。</p></td>
+<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-home.png" alt="zhishu 个人助手的新对话首页"></a></td>
+</tr>
+</table>
 
-[复现漏行实验](./cases/statement.md) · [StatementFlow 仓库](https://github.com/wangguode/statementflow-ai)
+[zhishu 智能体实验](https://github.com/wangguode/zhishu-agent) · [Traceleaf RAG 仓库](https://github.com/wangguode/document-intelligence-showcase) · 两个公开预览都使用虚构案例，按本地规则交互。
 
-## LaunchPulse：哪些渠道带来了转化？
+## 独立产品
 
-用 StatementFlow 做落地页，[生成一条带渠道标记的链接](https://pulse.statementflow.win/tools/channel-links)。打开[近 30 天示例报表](https://pulse.statementflow.win/report?id=demo-acmeflow)，切换查看点击、转化和收入趋势。图中为模拟数据，不代表实际营收。
-
-[![LaunchPulse 示例报表：模拟数据的每日趋势和渠道点击分布](./assets/launchpulse-report.png)](https://pulse.statementflow.win/report?id=demo-acmeflow)
-
-[LaunchPulse 仓库](https://github.com/wangguode/launchpulse)
-
-## zhishu
-
-[试试 10 秒滑动窗口](https://traceleaf-lab.pages.dev/chat/zhishu/)。把时钟从 100 秒拨到 105 秒，看看哪条请求刚好过期，哪条刚进入窗口。[Java 工作台与 Python 实验](https://github.com/wangguode/zhishu-agent) · [验证修复](https://traceleaf-lab.pages.dev/work/zhishu/)
-
-[![zhishu 桌面对话：为什么第 105 秒的请求不算在当前窗口内？](./assets/zhishu-chat-089.png)](https://traceleaf-lab.pages.dev/chat/zhishu/)
-
-## Traceleaf · RAG
-
-[试问酒店取消政策](https://traceleaf-lab.pages.dev/chat/rag/)。比较 17:59 和 18:00 取消有什么不同，点引用核对原文。[文档问答仓库](https://github.com/wangguode/document-intelligence-showcase)
-
-[![Traceleaf 知识库问答：酒店取消时限和第 1 页的引用来源](./assets/rag-chat.png)](https://traceleaf-lab.pages.dev/chat/rag/)
-
-两张聊天截图来自桌面客户端，使用虚构案例。在线预览按本地规则交互，不调用模型。
+<table>
+<tr>
+<td width="50%" valign="top"><strong><a href="https://statementflow.win/#workbench">StatementFlow AI</a></strong><p>导出之前，先逐笔核对账单。</p><a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" alt="StatementFlow 工作台：一份有 20 美元差额的模拟账单"></a><p>我在实验中删掉一笔 800 美元的收入和一笔等额支出。余额仍然正确，<a href="./cases/statement.md">逐行核对</a>才找出漏掉的两笔。</p><a href="https://statementflow.win/tools/ofx-qbo-to-csv">转换 QBO</a> · <a href="https://statementflow.win/tools/quickbooks-csv-fixer">检查 CSV</a> · <a href="https://github.com/wangguode/statementflow-ai">GitHub</a></td>
+<td width="50%" valign="top"><strong><a href="https://pulse.statementflow.win/dashboard?sample=1">LaunchPulse</a></strong><p>从产品上架追踪到订单成交。</p><a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" alt="LaunchPulse 控制台首页：投放进度、收入趋势和待办队列"></a><p>在 AcmeFlow 示例工作区查看各批次的目录提交进度、已验证的外链和渠道带来的订单。图中均为模拟数据。</p><a href="https://pulse.statementflow.win/dashboard?sample=1">控制台首页</a> · <a href="https://pulse.statementflow.win/tools/channel-links">渠道链接</a> · <a href="https://github.com/wangguode/launchpulse">GitHub</a></td>
+</tr>
+</table>
 
 ## 技术写作
 
@@ -73,6 +70,8 @@
 
 ## 微信交流
 
-欢迎聊世界模型、数据核验和开发工具。加微信请备注 **GitHub + 称呼或方向**，也可以发邮件到 [hello@statementflow.win](mailto:hello@statementflow.win)。如果想讨论文件转换或 API 对接，请用虚构数据说明输入和期望输出，不要发送真实账单或密钥。
+欢迎[发邮件](mailto:hello@statementflow.win)讨论机器人评测、语音交互或文档处理。提供一个虚构的输入和预期结果即可，请勿发送客户文件或密钥。
 
-<img src="./assets/wechat-qr.png" width="160" alt="王果微信二维码">
+<img src="./assets/wechat-qr.png" width="132" alt="王果微信二维码">
+
+加微信请备注 **GitHub + 你的研究或产品方向**。
