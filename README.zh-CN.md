@@ -21,17 +21,23 @@
 
 [![实验 085：2,048 条路径中，近期证据优先预测全对 1,592 条，汇总投票全对 1,070 条](./assets/terra-085.png)](https://terra.statementflow.win/research/rollouts)
 
+[实验 086](https://terra.statementflow.win/research/rollouts#sampling) 进一步减少了改道后的观测。新观测从 128 条减到 8 条时，近期优先的优势从 **25.49 个百分点缩小到 0.34 个百分点**。
+
 [对比四组实验条件](https://terra.statementflow.win/research/rollouts) · [世界模型文献图谱](https://terra.statementflow.win/research) · [TERRA 仓库](https://github.com/wangguode/terra-world-travel)
 
 ## StatementFlow AI：导出前，先核对每一笔流水
 
 **余额没错，流水却少了两笔。** 我在[四笔流水的独立实验](./cases/statement.md)中删掉了一笔 800 美元的收入和一笔等额支出。期末余额分毫不差，收入却少算了 800 美元。
 
-打开[转换工具](https://statementflow.win/tools/ofx-qbo-to-csv)，点击 **Try a sample**。下图是另一份含五笔交易的 QBO 样例。你可以在浏览器里逐笔核对日期、金额和收支总额，再导出 QuickBooks、Xero 或标准 CSV，文件无需上传。
+打开[账单工作台](https://statementflow.win/#workbench)，点击 **Open sample** 查看全部八笔示例流水。导出 Excel 后，可以在 Transactions 表里逐笔核对，在 Reconciliation 表里检查余额差额。
+
+[![StatementFlow 账单工作台：八笔示例中的前四笔，计算余额与期末余额相符](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
+
+[转换 OFX、QFX 或 QBO 文件](https://statementflow.win/tools/ofx-qbo-to-csv)时，点击 **Try a sample**，可以用另一份五笔示例核对日期、收支和总额，再导出 QuickBooks、Xero 或标准 CSV。文件无需上传。
 
 [![StatementFlow 在线工具：Example.qbo 中的五笔示例交易已完成核对，可选择三种 CSV 格式](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
 
-[账单工作台](https://statementflow.win/#workbench) · [复现漏行实验](./cases/statement.md) · [StatementFlow 仓库](https://github.com/wangguode/statementflow-ai)
+[复现漏行实验](./cases/statement.md) · [StatementFlow 仓库](https://github.com/wangguode/statementflow-ai)
 
 ## LaunchPulse：哪些渠道带来了转化？
 

@@ -21,17 +21,23 @@ Author of *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsing
 
 [![Experiment 085: 1,592 of 2,048 paths correct with recent evidence first, versus 1,070 with pooled votes](./assets/terra-085.png)](https://terra.statementflow.win/research/rollouts)
 
+In [Experiment 086](https://terra.statementflow.win/research/rollouts#sampling), I kept fewer observations after the detour. With 128 new observations, recent evidence had a **25.49 percentage point** advantage. With eight, the gap shrank to **0.34 points**.
+
 [Compare four conditions](https://terra.statementflow.win/research/rollouts) · [World model papers](https://terra.statementflow.win/research) · [TERRA on GitHub](https://github.com/wangguode/terra-world-travel)
 
 ## StatementFlow AI · Check the rows before exporting
 
 **A statement can lose two rows and still balance.** In [a four-row test](./cases/statement.md), I dropped a deposit and a withdrawal of USD 800 each. The closing balance matched, but deposits were USD 800 short.
 
-[Open the converter](https://statementflow.win/tools/ofx-qbo-to-csv) and choose **Try a sample**. This separate five-row QBO example lets you check the dates, amounts and totals before exporting a QuickBooks, Xero or standard CSV. The file stays in your browser.
+Open the [statement workspace](https://statementflow.win/#workbench) and choose **Open sample** to see all eight transactions. Export the Excel workbook to check individual rows in *Transactions* and the balance difference in *Reconciliation*.
+
+[![StatementFlow workspace: four of eight sample transactions and a zero balance difference](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
+
+For [OFX, QFX or QBO files](https://statementflow.win/tools/ofx-qbo-to-csv), choose **Try a sample** to check five transactions before exporting a QuickBooks, Xero or standard CSV. The file stays in your browser.
 
 [![StatementFlow: five sample transactions checked against Example.qbo before CSV export](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
 
-[Statement workspace](https://statementflow.win/#workbench) · [Reproduce the missing rows](./cases/statement.md) · [StatementFlow on GitHub](https://github.com/wangguode/statementflow-ai)
+[Reproduce the missing rows](./cases/statement.md) · [StatementFlow on GitHub](https://github.com/wangguode/statementflow-ai)
 
 ## LaunchPulse · Which channels lead to conversions?
 
