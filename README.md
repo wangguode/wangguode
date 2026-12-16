@@ -13,6 +13,8 @@ Author of *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsing
 
 ## TERRA-OASIS · Spatial memory
 
+[Choose a flight](https://terra.statementflow.win/) from the Matterhorn, Manhattan, Mount Fuji, Hong Kong or Zhangjiajie.
+
 [Fly around the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) until a ridge disappears behind the peak. When you turn back, what puts the ridge in the right place? This viewer uses satellite imagery and elevation data. A generative model has a different problem: what must it remember?
 
 [![TERRA terrain viewer above the Matterhorn, with flight controls and elevation](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
@@ -40,6 +42,8 @@ Open the [statement workspace](https://statementflow.win/#workbench) and choose 
 For [OFX, QFX or QBO files](https://statementflow.win/tools/ofx-qbo-to-csv), choose **Try a sample** to check five transactions before exporting a QuickBooks, Xero or standard CSV. The file stays in your browser.
 
 [![StatementFlow: five sample transactions checked against Example.qbo before CSV export](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
+
+**Which day is 03/04?** [Check a CSV before import](https://statementflow.win/tools/quickbooks-csv-fixer). If the date is ambiguous, check the statement before choosing the order. Two identical payments on the same day stay as two rows.
 
 [Reproduce the missing rows](./cases/statement.md) · [StatementFlow on GitHub](https://github.com/wangguode/statementflow-ai)
 

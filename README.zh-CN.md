@@ -13,7 +13,7 @@
 
 ## TERRA-OASIS：世界模型如何记住空间？
 
-[绕马特洪峰飞一圈](https://terra.statementflow.win/?flight=matterhorn)，让山脊暂时消失在山峰背后。转回来时，它为什么还在原来的位置？这里的三维地球可以按坐标读取卫星影像和高程数据。换成逐帧生成画面的世界模型，它得记住什么？
+[从五个地点中选一处](https://terra.statementflow.win/)，或直接[绕马特洪峰飞一圈](https://terra.statementflow.win/?flight=matterhorn)，让山脊暂时消失在山峰背后。转回来时，它为什么还在原来的位置？这里的三维地球可以按坐标读取卫星影像和高程数据。换成逐帧生成画面的世界模型，它得记住什么？
 
 [![TERRA 马特洪峰上空的卫星影像、地形与飞行仪表](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
 
@@ -40,6 +40,8 @@
 [转换 OFX、QFX 或 QBO 文件](https://statementflow.win/tools/ofx-qbo-to-csv)时，点击 **Try a sample**，可以用另一份五笔示例核对日期、收支和总额，再导出 QuickBooks、Xero 或标准 CSV。文件无需上传。
 
 [![StatementFlow 在线工具：Example.qbo 中的五笔示例交易已完成核对，可选择三种 CSV 格式](./assets/statementflow-check.png)](https://statementflow.win/tools/ofx-qbo-to-csv)
+
+**03/04 是哪一天？** [在 CSV 导入工具中核对日期](https://statementflow.win/tools/quickbooks-csv-fixer)。无法确定月、日顺序时，先查原账单再选；两笔同日同额的付款默认都保留。
 
 [复现漏行实验](./cases/statement.md) · [StatementFlow 仓库](https://github.com/wangguode/statementflow-ai)
 
