@@ -55,11 +55,11 @@ For [OFX, QFX or QBO files](https://statementflow.win/tools/ofx-qbo-to-csv), cho
 
 [LaunchPulse on GitHub](https://github.com/wangguode/launchpulse)
 
-## Zhishu · Can an agent verify its own fix?
+## zhishu
 
-It’s second 100. Why did the rate limiter count a request from second 105? [Drag the request along the timeline](https://traceleaf-lab.pages.dev/work/zhishu/) and compare the first patch with the final rule. [Run the Python test](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py).
+[![zhishu desktop chat: the timeline shows why a request at second 105 falls outside the current window](./assets/zhishu-chat.png)](https://github.com/wangguode/zhishu-agent)
 
-[![Zhishu Lab 08: the first patch passes two tests but counts a future request](./assets/zhishu-08.png)](https://traceleaf-lab.pages.dev/work/zhishu/)
+[Desktop chat preview and project notes](https://github.com/wangguode/zhishu-agent) · [Try the rate limiter lab](https://traceleaf-lab.pages.dev/work/zhishu/)
 
 ## Writing and contact
 

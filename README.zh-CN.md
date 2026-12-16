@@ -53,11 +53,11 @@
 
 [LaunchPulse 仓库](https://github.com/wangguode/launchpulse)
 
-## 知述：智能体能验证自己的修复吗？
+## zhishu
 
-现在是第 100 秒，限流器为什么把第 105 秒的请求也算了进去？[拖动时间轴上的请求](https://traceleaf-lab.pages.dev/work/zhishu/)，对比第一次修复和最终规则，也可以[在本地运行 Python 测试](https://github.com/wangguode/zhishu-agent/blob/main/labs/08_self_verification_loop/verify_loop.py)。
+[![zhishu 桌面对话示例：为什么第 105 秒的请求不应该计入第 100 秒的窗口？](./assets/zhishu-chat.png)](https://github.com/wangguode/zhishu-agent)
 
-[![知述实验 08：第一次修复通过两项测试，但仍然误计未来的请求](./assets/zhishu-08.png)](https://traceleaf-lab.pages.dev/work/zhishu/)
+[桌面对话示例与项目说明](https://github.com/wangguode/zhishu-agent) · [在线试验限流规则](https://traceleaf-lab.pages.dev/work/zhishu/)
 
 ## 技术写作
 
