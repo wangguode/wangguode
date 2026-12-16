@@ -3,33 +3,27 @@
   <img width="100%" src="./assets/terra-desktop.jpg" alt="Wang Guo 王果 · AI Systems Engineering · World Models &amp; Spatial Intelligence · TERRA-OASIS">
 </picture>
 
-[简体中文](./README.zh-CN.md) · [World models](https://terra.statementflow.win/research) · [Reconciliation test](./cases/statement.md) · [Email](mailto:hello@statementflow.win)
+[简体中文](./README.zh-CN.md) · [World models](https://terra.statementflow.win/) · [Reconciliation test](./cases/statement.md) · [Email](mailto:hello@statementflow.win)
 
-I study spatial memory in world models and build tools for checking financial data. Two questions have my attention: when a map changes, which observation should a model trust? And how can a statement lose two rows and still balance?
+I work on motion prediction for robotics and tools for checking financial data. Both start with a recording: a robot trajectory or a bank statement. I want to know exactly where a prediction or a total goes wrong.
 
 Author of *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsinghua University Press).
 
-**Try on Cloudflare** · [Atari benchmark](https://terra.statementflow.win/research/dreamer) · [Check a statement](https://statementflow.win/tools/ofx-qbo-to-csv) · [Fly the Alps](https://terra.statementflow.win/?flight=matterhorn) · [Channel report](https://pulse.statementflow.win/report?id=demo-acmeflow) · [Coding lab](https://traceleaf-lab.pages.dev/work/zhishu/)
+**Try on Cloudflare** · [Robot replay](https://terra.statementflow.win/) · [Check a statement](https://statementflow.win/tools/ofx-qbo-to-csv) · [Channel report](https://pulse.statementflow.win/report?id=demo-acmeflow) · [zhishu](https://traceleaf-lab.pages.dev/chat/zhishu/) · [Traceleaf](https://traceleaf-lab.pages.dev/chat/rag/)
 
-## TERRA-OASIS · Spatial memory
+## TERRA-OASIS · Motion prediction for VLA research
 
-[Choose a flight](https://terra.statementflow.win/) from the Matterhorn, Manhattan, Mount Fuji, Hong Kong or Zhangjiajie.
+**Where will the gripper be in half a second?** Replay four PBench-Real recordings. Switch from 1 to 15 frames, compare holding still with following the recorded commands, then jump to the largest error. The video is real. The two predictors are fixed baselines, not a live VLA policy.
 
-[Fly around the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) until a ridge disappears behind the peak. When you turn back, what puts the ridge in the right place? This viewer uses satellite imagery and elevation data. A generative model has a different problem: what must it remember?
+[![TERRA · Recorded block sorting, gripper position and prediction errors](./assets/terra-089.jpg)](https://terra.statementflow.win/)
 
-[![TERRA terrain viewer above the Matterhorn, with flight controls and elevation](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
+[Replay and export CSV](https://terra.statementflow.win/) · [Scoring code](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089) · [Team evaluation](https://terra.statementflow.win/#teams)
 
-**Does DreamerV3 always lead?** [Compare it with PPO](https://terra.statementflow.win/research/dreamer) on Alien, then switch to Freeway. Move the slider to see how many runs contributed to each interval. I used the authors’ published Atari 100k scores and binning code, not new training runs. [Rebuild the curves](https://github.com/wangguode/terra-world-travel/blob/main/scripts/dreamer.py)
+<details><summary>Earlier research and terrain viewer</summary>
 
-[![DreamerV3 and PPO on Alien, with seed counts](./assets/terra-dreamer.png)](https://terra.statementflow.win/research/dreamer)
+[Spatial memory](https://terra.statementflow.win/research/rollouts#sampling) · [DreamerV3 vs PPO](https://terra.statementflow.win/research/dreamer) · [Matterhorn flight](https://terra.statementflow.win/?flight=matterhorn)
 
-**When should a model forget an old route?** In [Experiment 085](https://terra.statementflow.win/research/rollouts), I changed two routes in each of 64 synthetic worlds. With noisy labels and fresh observations, prioritizing recent evidence over pooled votes raised the share of fully correct 16-step paths from **52.25% to 77.73%**. Without new observations, it scored 0.15 percentage points lower than pooled votes.
-
-[![Experiment 085: 1,592 of 2,048 paths correct with recent evidence first, versus 1,070 with pooled votes](./assets/terra-085.png)](https://terra.statementflow.win/research/rollouts)
-
-In [Experiment 086](https://terra.statementflow.win/research/rollouts#sampling), I kept fewer observations after the detour. With 128 new observations, recent evidence had a **25.49 percentage point** advantage. With eight, the gap shrank to **0.34 points**.
-
-[Compare four conditions](https://terra.statementflow.win/research/rollouts) · [World model papers](https://terra.statementflow.win/research) · [TERRA on GitHub](https://github.com/wangguode/terra-world-travel)
+</details>
 
 ## StatementFlow AI · Check the rows before exporting
 
@@ -57,9 +51,17 @@ For [OFX, QFX or QBO files](https://statementflow.win/tools/ofx-qbo-to-csv), cho
 
 ## zhishu
 
-[![zhishu desktop chat: the timeline shows why a request at second 105 falls outside the current window](./assets/zhishu-chat.png)](https://github.com/wangguode/zhishu-agent)
+[Explore a 10-second window](https://traceleaf-lab.pages.dev/chat/zhishu/). Move the clock from 100 to 105 and see which requests count. [Java workbench and Python labs](https://github.com/wangguode/zhishu-agent) · [Test the fix](https://traceleaf-lab.pages.dev/work/zhishu/)
 
-[Desktop chat preview and project notes](https://github.com/wangguode/zhishu-agent) · [Try the rate limiter lab](https://traceleaf-lab.pages.dev/work/zhishu/)
+[![zhishu · Why is the request at second 105 outside the window?](./assets/zhishu-chat-089.png)](https://traceleaf-lab.pages.dev/chat/zhishu/)
+
+## Traceleaf · RAG
+
+[Ask about a hotel cancellation](https://traceleaf-lab.pages.dev/chat/rag/). Compare 17:59 with 18:00 and open the cited clause. [Document Q&A project](https://github.com/wangguode/document-intelligence-showcase)
+
+[![Traceleaf · A hotel cancellation deadline with a citation to page 1](./assets/rag-chat.png)](https://traceleaf-lab.pages.dev/chat/rag/)
+
+The two chat screenshots show the desktop clients with fictional examples. The public previews use local rules, not live model calls.
 
 ## Writing and contact
 

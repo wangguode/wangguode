@@ -3,31 +3,27 @@
   <img width="100%" src="./assets/terra-desktop.jpg" alt="Wang Guo 王果 · AI Systems Engineering · World Models &amp; Spatial Intelligence · TERRA-OASIS">
 </picture>
 
-[English](./README.md) · [世界模型](https://terra.statementflow.win/research) · [对账实验](./cases/statement.md) · [知乎](https://www.zhihu.com/people/wang-guo-ha-53) · [邮件](mailto:hello@statementflow.win)
+[English](./README.md) · [世界模型](https://terra.statementflow.win/) · [对账实验](./cases/statement.md) · [知乎](https://www.zhihu.com/people/wang-guo-ha-53) · [邮件](mailto:hello@statementflow.win)
 
-我研究世界模型如何记住空间，也做能让人逐行核对结果的数据工具。最近在追两个问题：地图变了，模型该信哪次观测？账单少了两行，为什么余额还对得上？
+我研究机器人运动预测，也做金融数据核对工具。我喜欢从原始记录出发，找出夹爪从哪一帧开始偏离预测，或是哪笔流水让账单对不上。
 
 著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社）。
 
-**Cloudflare 在线体验** · [公开基准](https://terra.statementflow.win/research/dreamer) · [账单核对](https://statementflow.win/tools/ofx-qbo-to-csv) · [飞越阿尔卑斯山](https://terra.statementflow.win/?flight=matterhorn) · [渠道报表](https://pulse.statementflow.win/report?id=demo-acmeflow) · [编码实验](https://traceleaf-lab.pages.dev/work/zhishu/)
+**Cloudflare 在线体验** · [真机回放](https://terra.statementflow.win/) · [账单核对](https://statementflow.win/tools/ofx-qbo-to-csv) · [渠道报表](https://pulse.statementflow.win/report?id=demo-acmeflow) · [zhishu](https://traceleaf-lab.pages.dev/chat/zhishu/) · [Traceleaf](https://traceleaf-lab.pages.dev/chat/rag/)
 
-## TERRA-OASIS：世界模型如何记住空间？
+## TERRA-OASIS：面向 VLA 研究的真机运动预测
 
-[从五个地点中选一处](https://terra.statementflow.win/)，或直接[绕马特洪峰飞一圈](https://terra.statementflow.win/?flight=matterhorn)，让山脊暂时消失在山峰背后。转回来时，它为什么还在原来的位置？这里的三维地球可以按坐标读取卫星影像和高程数据。换成逐帧生成画面的世界模型，它得记住什么？
+**半秒后，夹爪会在哪里？** 打开四段 PBench-Real 真机录像，把预测步长从 1 帧切到 15 帧，对比「保持不动」和「跟随指令」，再跳到误差最大的那一帧。录像来自真机，两种预测都使用固定规则，没有在线运行 VLA 模型。
 
-[![TERRA 马特洪峰上空的卫星影像、地形与飞行仪表](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
+[![TERRA 真机积木分拣、夹爪坐标和预测误差曲线](./assets/terra-089.jpg)](https://terra.statementflow.win/)
 
-**世界模型在每款游戏里都占优吗？** [对比 DreamerV3 与 PPO](https://terra.statementflow.win/research/dreamer)，先看 Alien，再换到 Freeway。滑动时间轴，查看每个区间有几次运行留下了记录。这里用的是作者发布的 Atari 100k 成绩和分箱代码，不是我重新训练的结果。[复算脚本](https://github.com/wangguode/terra-world-travel/blob/main/scripts/dreamer.py)
+[回放并导出 CSV](https://terra.statementflow.win/) · [计分代码](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089) · [团队评估](https://terra.statementflow.win/#teams)
 
-[![DreamerV3 和 PPO 在 Alien 中的得分与覆盖情况](./assets/terra-dreamer.png)](https://terra.statementflow.win/research/dreamer)
+<details><summary>早期研究与三维地球</summary>
 
-**模型什么时候该忘掉旧路线？** 在[实验 085](https://terra.statementflow.win/research/rollouts) 中，我让 64 个合成环境各有两条路线改道。标签带有噪声时，如果改道后重新探索，优先采纳近期证据比汇总所有观测投票更有效：16 步全对的路径占比从 **52.25% 提升到 77.73%**。如果没有新观测，反而低了 0.15 个百分点。
+[空间记忆](https://terra.statementflow.win/research/rollouts#sampling) · [DreamerV3 与 PPO](https://terra.statementflow.win/research/dreamer) · [马特洪峰飞行](https://terra.statementflow.win/?flight=matterhorn)
 
-[![实验 085：2,048 条路径中，近期证据优先预测全对 1,592 条，汇总投票全对 1,070 条](./assets/terra-085.png)](https://terra.statementflow.win/research/rollouts)
-
-[实验 086](https://terra.statementflow.win/research/rollouts#sampling) 进一步减少了改道后的观测。新观测从 128 条减到 8 条时，近期优先的优势从 **25.49 个百分点缩小到 0.34 个百分点**。
-
-[对比四组实验条件](https://terra.statementflow.win/research/rollouts) · [世界模型文献图谱](https://terra.statementflow.win/research) · [TERRA 仓库](https://github.com/wangguode/terra-world-travel)
+</details>
 
 ## StatementFlow AI：导出前，先核对每一笔流水
 
@@ -55,9 +51,17 @@
 
 ## zhishu
 
-[![zhishu 桌面对话示例：为什么第 105 秒的请求不应该计入第 100 秒的窗口？](./assets/zhishu-chat.png)](https://github.com/wangguode/zhishu-agent)
+[试试 10 秒滑动窗口](https://traceleaf-lab.pages.dev/chat/zhishu/)。把时钟从 100 秒拨到 105 秒，看看哪条请求刚好过期，哪条刚进入窗口。[Java 工作台与 Python 实验](https://github.com/wangguode/zhishu-agent) · [验证修复](https://traceleaf-lab.pages.dev/work/zhishu/)
 
-[桌面对话示例与项目说明](https://github.com/wangguode/zhishu-agent) · [在线试验限流规则](https://traceleaf-lab.pages.dev/work/zhishu/)
+[![zhishu 桌面对话：为什么第 105 秒的请求不算在当前窗口内？](./assets/zhishu-chat-089.png)](https://traceleaf-lab.pages.dev/chat/zhishu/)
+
+## Traceleaf · RAG
+
+[试问酒店取消政策](https://traceleaf-lab.pages.dev/chat/rag/)。比较 17:59 和 18:00 取消有什么不同，点引用核对原文。[文档问答仓库](https://github.com/wangguode/document-intelligence-showcase)
+
+[![Traceleaf 知识库问答：酒店取消时限和第 1 页的引用来源](./assets/rag-chat.png)](https://traceleaf-lab.pages.dev/chat/rag/)
+
+两张聊天截图来自桌面客户端，使用虚构案例。在线预览按本地规则交互，不调用模型。
 
 ## 技术写作
 
