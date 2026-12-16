@@ -9,13 +9,17 @@ I study spatial memory in world models and build tools for checking financial da
 
 Author of *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsinghua University Press).
 
-**Try on Cloudflare** · [Check a statement](https://statementflow.win/tools/ofx-qbo-to-csv) · [Fly the Alps](https://terra.statementflow.win/?flight=matterhorn) · [Channel report](https://pulse.statementflow.win/report?id=demo-acmeflow) · [Coding lab](https://traceleaf-lab.pages.dev/work/zhishu/)
+**Try on Cloudflare** · [Atari benchmark](https://terra.statementflow.win/research/dreamer) · [Check a statement](https://statementflow.win/tools/ofx-qbo-to-csv) · [Fly the Alps](https://terra.statementflow.win/?flight=matterhorn) · [Channel report](https://pulse.statementflow.win/report?id=demo-acmeflow) · [Coding lab](https://traceleaf-lab.pages.dev/work/zhishu/)
 
 ## TERRA-OASIS · Spatial memory
 
 [Fly around the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) until a ridge disappears behind the peak. When you turn back, what puts the ridge in the right place? This viewer uses satellite imagery and elevation data. A generative model has a different problem: what must it remember?
 
 [![TERRA terrain viewer above the Matterhorn, with flight controls and elevation](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
+
+**Does DreamerV3 always lead?** [Compare it with PPO](https://terra.statementflow.win/research/dreamer) on Alien, then switch to Freeway. Move the slider to see how many runs contributed to each interval. I used the authors’ published Atari 100k scores and binning code, not new training runs. [Rebuild the curves](https://github.com/wangguode/terra-world-travel/blob/main/scripts/dreamer.py)
+
+[![DreamerV3 and PPO on Alien, with seed counts](./assets/terra-dreamer.png)](https://terra.statementflow.win/research/dreamer)
 
 **When should a model forget an old route?** In [Experiment 085](https://terra.statementflow.win/research/rollouts), I changed two routes in each of 64 synthetic worlds. With noisy labels and fresh observations, prioritizing recent evidence over pooled votes raised the share of fully correct 16-step paths from **52.25% to 77.73%**. Without new observations, it scored 0.15 percentage points lower than pooled votes.
 
@@ -29,9 +33,9 @@ In [Experiment 086](https://terra.statementflow.win/research/rollouts#sampling),
 
 **A statement can lose two rows and still balance.** In [a four-row test](./cases/statement.md), I dropped a deposit and a withdrawal of USD 800 each. The closing balance matched, but deposits were USD 800 short.
 
-Open the [statement workspace](https://statementflow.win/#workbench) and choose **Open sample** to see all eight transactions. Export the Excel workbook to check individual rows in *Transactions* and the balance difference in *Reconciliation*.
+Open the [statement workspace](https://statementflow.win/#workbench) and choose **Open sample** to see all eight transactions. The separate synthetic example below shows a $20 discrepancy. Export the Excel workbook to check individual rows in *Transactions* and the balance difference in *Reconciliation*.
 
-[![StatementFlow workspace: four of eight sample transactions and a zero balance difference](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
+[![StatementFlow workspace: synthetic statement with a negative $20 difference](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
 
 For [OFX, QFX or QBO files](https://statementflow.win/tools/ofx-qbo-to-csv), choose **Try a sample** to check five transactions before exporting a QuickBooks, Xero or standard CSV. The file stays in your browser.
 

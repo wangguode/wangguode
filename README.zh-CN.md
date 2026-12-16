@@ -9,13 +9,17 @@
 
 著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社）。
 
-**Cloudflare 在线体验** · [账单核对](https://statementflow.win/tools/ofx-qbo-to-csv) · [飞越阿尔卑斯山](https://terra.statementflow.win/?flight=matterhorn) · [渠道报表](https://pulse.statementflow.win/report?id=demo-acmeflow) · [编码实验](https://traceleaf-lab.pages.dev/work/zhishu/)
+**Cloudflare 在线体验** · [公开基准](https://terra.statementflow.win/research/dreamer) · [账单核对](https://statementflow.win/tools/ofx-qbo-to-csv) · [飞越阿尔卑斯山](https://terra.statementflow.win/?flight=matterhorn) · [渠道报表](https://pulse.statementflow.win/report?id=demo-acmeflow) · [编码实验](https://traceleaf-lab.pages.dev/work/zhishu/)
 
 ## TERRA-OASIS：世界模型如何记住空间？
 
 [绕马特洪峰飞一圈](https://terra.statementflow.win/?flight=matterhorn)，让山脊暂时消失在山峰背后。转回来时，它为什么还在原来的位置？这里的三维地球可以按坐标读取卫星影像和高程数据。换成逐帧生成画面的世界模型，它得记住什么？
 
 [![TERRA 马特洪峰上空的卫星影像、地形与飞行仪表](./assets/terra-matterhorn.jpg)](https://terra.statementflow.win/?flight=matterhorn)
+
+**世界模型在每款游戏里都占优吗？** [对比 DreamerV3 与 PPO](https://terra.statementflow.win/research/dreamer)，先看 Alien，再换到 Freeway。滑动时间轴，查看每个区间有几次运行留下了记录。这里用的是作者发布的 Atari 100k 成绩和分箱代码，不是我重新训练的结果。[复算脚本](https://github.com/wangguode/terra-world-travel/blob/main/scripts/dreamer.py)
+
+[![DreamerV3 和 PPO 在 Alien 中的得分与覆盖情况](./assets/terra-dreamer.png)](https://terra.statementflow.win/research/dreamer)
 
 **模型什么时候该忘掉旧路线？** 在[实验 085](https://terra.statementflow.win/research/rollouts) 中，我让 64 个合成环境各有两条路线改道。标签带有噪声时，如果改道后重新探索，优先采纳近期证据比汇总所有观测投票更有效：16 步全对的路径占比从 **52.25% 提升到 77.73%**。如果没有新观测，反而低了 0.15 个百分点。
 
@@ -29,9 +33,9 @@
 
 **余额没错，流水却少了两笔。** 我在[四笔流水的独立实验](./cases/statement.md)中删掉了一笔 800 美元的收入和一笔等额支出。期末余额分毫不差，收入却少算了 800 美元。
 
-打开[账单工作台](https://statementflow.win/#workbench)，点击 **Open sample** 查看全部八笔示例流水。导出 Excel 后，可以在 Transactions 表里逐笔核对，在 Reconciliation 表里检查余额差额。
+打开[账单工作台](https://statementflow.win/#workbench)，点击 **Open sample** 查看全部八笔示例流水。下图是另一份合成账单：期末余额比复算结果少 20 美元。导出 Excel 后，可以在 Transactions 表里逐笔核对，在 Reconciliation 表里检查余额差额。
 
-[![StatementFlow 账单工作台：八笔示例中的前四笔，计算余额与期末余额相符](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
+[![StatementFlow 账单工作台：合成账单的期末余额比复算结果少 20 美元](./assets/statementflow-workbench.png)](https://statementflow.win/#workbench)
 
 [转换 OFX、QFX 或 QBO 文件](https://statementflow.win/tools/ofx-qbo-to-csv)时，点击 **Try a sample**，可以用另一份五笔示例核对日期、收支和总额，再导出 QuickBooks、Xero 或标准 CSV。文件无需上传。
 
