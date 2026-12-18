@@ -36,21 +36,24 @@ A caller interrupts the greeting to ask about tow truck **4819**. Can you hear a
 
 [![HardCall: the same interruption with 920 ms of overlap and a 52 ms cutoff](./assets/voice.png)](https://hardcall.statementflow.win/#enterprise-b2b)
 
-[Listen to both clips](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP lab](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · [Browser source](https://github.com/wangguode/hardcall)
+[Listen to both clips](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP lab](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · Implementation available for scoped commercial evaluation
 
 The timings are settings for prerecorded examples, not production latency measurements.
 
-## zhishu & Traceleaf · Two ways to check an answer
+## Private product previews · zhishu, Traceleaf RAG & HardCall
+
+These three systems are **commercial product previews**, not open-source code drops. The browser experiences are available for evaluation; implementation repositories are private and shared only for scoped delivery, security review, or partnership work.
 
 <table>
 <tr>
-<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Personal assistant</strong><p>Find a future request in a rate limiter and <a href="https://traceleaf-lab.pages.dev/work/zhishu/">test the fix</a>.</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf</a> · Document Q&amp;A</strong><p>Does the 18:00 cutoff include 18:00? Check the cited clause.</p></td>
-<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-home.png" alt="zhishu desktop: new conversation and personal tools"></a></td>
+<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent harness</strong><p>Personal-agent interaction, tool execution and verification in a fictional workspace.</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · Document intelligence</strong><p>Upload, retrieve and inspect cited answers against a fictional document set.</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · Voice interruption</strong><p>Listen to a browser-based barge-in experiment for real-time voice systems.</p></td>
+<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu and Traceleaf product preview: a cited agent answer"></a></td>
 </tr>
 </table>
 
-[zhishu agent labs](https://github.com/wangguode/zhishu-agent) · [Traceleaf RAG project](https://github.com/wangguode/document-intelligence-showcase) · Both previews use local rules and fictional examples.
+[Open zhishu preview](https://traceleaf-lab.pages.dev/chat/zhishu/) · [Open Traceleaf RAG preview](https://traceleaf-lab.pages.dev/chat/rag/) · [Open HardCall preview](https://hardcall.statementflow.win/)
 
+For commercial evaluation, contact me with a fictional input and expected outcome. Do not upload customer files or credentials to the previews.
 ## Products
 
 <table>

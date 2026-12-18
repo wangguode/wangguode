@@ -36,21 +36,24 @@
 
 [![HardCall 两组通话波形，左侧重叠 920 毫秒，右侧约 52 毫秒停止播放](./assets/voice.png)](https://hardcall.statementflow.win/#enterprise-b2b)
 
-[听两段通话](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP 实验](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · [浏览器端源码](https://github.com/wangguode/hardcall)
+[听两段通话](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP 实验](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · 实现代码仅在明确的商业评估范围内提供
 
 图中的时间是两段预录样例的演示参数，不是线上通话延迟实测值。
 
-## zhishu 与 Traceleaf · 如何核对一个回答？
+## 商业产品预览 · zhishu、Traceleaf RAG 与 HardCall
+
+这三个系统是**用于商业评估的产品预览**，不是开源代码仓库。浏览器端可以直接体验；实现仓库保持私有，仅在明确的交付、技术评审或合作范围内共享。
 
 <table>
 <tr>
-<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · 个人助手</strong><p>为什么限流器算进了未来的请求？拨动时钟，<a href="https://traceleaf-lab.pages.dev/work/zhishu/">验证修复</a>。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf</a> · 知识库问答</strong><p>18:00 整取消预订还免费吗？点开引用，核对原文。</p></td>
-<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-home.png" alt="zhishu 个人助手的新对话首页"></a></td>
+<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent Harness</strong><p>在虚构工作区中体验个人助手、工具执行与结果验证。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · 文档智能</strong><p>针对虚构文档上传、检索，并检查回答引用。</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · 语音打断</strong><p>在浏览器中体验实时语音系统的 barge-in 实验。</p></td>
+<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu 与 Traceleaf 产品预览：带引用的智能体回答"></a></td>
 </tr>
 </table>
 
-[zhishu 智能体实验](https://github.com/wangguode/zhishu-agent) · [Traceleaf RAG 仓库](https://github.com/wangguode/document-intelligence-showcase) · 两个公开预览都使用虚构案例，按本地规则交互。
+[打开 zhishu 预览](https://traceleaf-lab.pages.dev/chat/zhishu/) · [打开 Traceleaf RAG 预览](https://traceleaf-lab.pages.dev/chat/rag/) · [打开 HardCall 预览](https://hardcall.statementflow.win/)
 
+如需商业评估，请提供一个虚构输入和预期结果联系我。请勿向预览上传客户文件或密钥。
 ## 独立产品
 
 <table>
