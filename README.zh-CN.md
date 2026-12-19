@@ -42,18 +42,19 @@
 
 ## 商业产品预览 · zhishu、Traceleaf RAG 与 HardCall
 
-这三个系统是**用于商业评估的产品预览**，不是开源代码仓库。浏览器端可以直接体验；实现仓库保持私有，仅在明确的交付、技术评审或合作范围内共享。
+三个预览都能在浏览器里体验。两个聊天页面用固定规则和虚构数据演示，不调用在线模型。产品源码保持私有。
 
 <table>
 <tr>
-<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent Harness</strong><p>在虚构工作区中体验个人助手、工具执行与结果验证。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · 文档智能</strong><p>针对虚构文档上传、检索，并检查回答引用。</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · 语音打断</strong><p>在浏览器中体验实时语音系统的 barge-in 实验。</p></td>
-<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu 与 Traceleaf 产品预览：带引用的智能体回答"></a></td>
+<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent Harness</strong><p>现在才到第 100 秒，怎么把第 105 秒的请求也算进来了？移动时间窗口，看看哪些请求应该计入。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · 文档问答</strong><p>17:59 和 18:00 取消酒店订单，为什么只差一分钟就要收费？点开引用，核对酒店条款。</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · 语音打断</strong><p>听两段预录通话，对比来电人插话时系统何时停播。</p></td>
+<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu 对话预览"></a></td>
 </tr>
 </table>
 
-[打开 zhishu 预览](https://traceleaf-lab.pages.dev/chat/zhishu/) · [打开 Traceleaf RAG 预览](https://traceleaf-lab.pages.dev/chat/rag/) · [打开 HardCall 预览](https://hardcall.statementflow.win/)
+[验证时间窗口规则](https://traceleaf-lab.pages.dev/work/zhishu/) · [从 1,560 元报销额查回制度原表 · 70 秒录屏](https://traceleaf-lab.pages.dev/work/)
 
 如需商业评估，请提供一个虚构输入和预期结果联系我。请勿向预览上传客户文件或密钥。
+
 ## 独立产品
 
 <table>

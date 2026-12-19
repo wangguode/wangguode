@@ -42,18 +42,19 @@ The timings are settings for prerecorded examples, not production latency measur
 
 ## Private product previews · zhishu, Traceleaf RAG & HardCall
 
-These three systems are **commercial product previews**, not open-source code drops. The browser experiences are available for evaluation; implementation repositories are private and shared only for scoped delivery, security review, or partnership work.
+Try the examples in your browser. The two chats use fixed rules and fictional data, not a live model. The product code is private.
 
 <table>
 <tr>
-<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent harness</strong><p>Personal-agent interaction, tool execution and verification in a fictional workspace.</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · Document intelligence</strong><p>Upload, retrieve and inspect cited answers against a fictional document set.</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · Voice interruption</strong><p>Listen to a browser-based barge-in experiment for real-time voice systems.</p></td>
-<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu and Traceleaf product preview: a cited agent answer"></a></td>
+<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent harness</strong><p>At second 100, why did a request from second 105 get counted? Move the time window to check.</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · Document Q&amp;A</strong><p>Compare cancellations at 17:59 and 18:00. Open the cited hotel policy to see why the fee changes.</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · Voice interruption</strong><p>Compare two recordings of a caller interrupting a greeting.</p></td>
+<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu chat preview"></a></td>
 </tr>
 </table>
 
-[Open zhishu preview](https://traceleaf-lab.pages.dev/chat/zhishu/) · [Open Traceleaf RAG preview](https://traceleaf-lab.pages.dev/chat/rag/) · [Open HardCall preview](https://hardcall.statementflow.win/)
+[Test the time-window rule](https://traceleaf-lab.pages.dev/work/zhishu/) · [Trace a ¥1,560 claim to the original table · 70 s](https://traceleaf-lab.pages.dev/work/)
 
 For commercial evaluation, contact me with a fictional input and expected outcome. Do not upload customer files or credentials to the previews.
+
 ## Products
 
 <table>
