@@ -1,15 +1,46 @@
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/terra-mobile.jpg">
-  <img width="100%" src="./assets/terra-desktop.jpg" alt="Wang Guo 王果 · AI Systems Engineering · World Models &amp; Spatial Intelligence · TERRA-OASIS">
-</picture>
+<h1 align="center">Independent Java &amp; AI Engineer</h1>
 
-[简体中文](./README.zh-CN.md) · [Research](#terra-oasis--robot-motion-prediction) · [Voice & agents](#voiceagent--hardcall) · [Products](#products) · [Writing](#writing) · [Email](mailto:hello@statementflow.win)
+<p align="center">
+  AI / RAG · Voice AI · ERP &amp; SQL validation · Financial document processing<br>
+  I build and verify AI systems that have to be right: reconciled numbers, cited answers, measured latency.
+</p>
 
-I’m **Wang Guo**. I study how world models predict what happens after a robot acts. I also build real-time voice systems and tools for checking the work of AI agents.
+<p align="center">
+  <a href="https://github.com/wangguode/wangguode/blob/main/README.zh-CN.md">简体中文</a> ·
+  <a href="#featured-projects">Projects</a> ·
+  <a href="#what-i-work-on">Focus</a> ·
+  <a href="#tech-stack">Stack</a> ·
+  <a href="#writing">Writing</a> ·
+  <a href="#contact">Contact</a>
+</p>
+
+I'm **Wang Guo**, working remotely. I design Java and Python back ends, browser-first document tools and real-time voice pipelines. I also run small public experiments, such as TERRA below, and publish the scoring code so anyone can re-run them.
 
 I wrote *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsinghua University Press). My [engineering notes](https://github.com/wangguode/ai-agent-voice) include runnable examples in Java and Python.
 
-## TERRA-OASIS · Robot motion prediction
+## Featured projects
+
+| Project | What it does | Try it | Code |
+| :-- | :-- | :-- | :-- |
+| **[LaunchPulse](https://pulse.statementflow.win/dashboard?sample=1)** | Track a launch from a tagged URL to a channel report; directory submissions, AEO checks and edge attribution on Cloudflare. | [Dashboard sandbox](https://pulse.statementflow.win/dashboard?sample=1) · [Link builder](https://pulse.statementflow.win/tools/channel-links) | [launchpulse](https://github.com/wangguode/launchpulse) |
+| **[TERRA](https://terra.statementflow.win/)** | Replay four recorded robot tasks and compare two fixed motion-prediction rules at 1 to 30 frames, with scoring code and CSV export. | [Open evaluation](https://terra.statementflow.win/) · [Method](https://terra.statementflow.win/#method) | [terra-world-travel](https://github.com/wangguode/terra-world-travel) |
+| **[StatementFlow AI](https://statementflow.win/#workbench)** | Parse PDF bank statements, compare calculated and reported closing balances, and export Excel or QuickBooks / Xero CSV. | [Workbench](https://statementflow.win/#workbench) · [QBO converter](https://statementflow.win/tools/ofx-qbo-to-csv) | [statementflow-ai](https://github.com/wangguode/statementflow-ai) |
+| **[HardCall](https://hardcall.statementflow.win/)** | Hear the same caller interruption with and without queued-speech clearing on an 8 kHz RTP path. | [Listen to both clips](https://hardcall.statementflow.win/#enterprise-b2b) | [FreeSWITCH / RTP lab](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) |
+| **[llm-prod-bench](https://github.com/wangguode/llm-prod-bench)** | Deterministic, code-asserted probes for LLM APIs and gateways, with the probe scripts and raw results committed. | [Reports on DEV.to](https://dev.to/wangguode) | [llm-prod-bench](https://github.com/wangguode/llm-prod-bench) |
+
+### LaunchPulse
+
+<a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" alt="LaunchPulse Growth Overview: directory waves, revenue trend and priority queue in the sandbox" width="100%"></a>
+
+Follow directory submissions, backlinks and orders in the AcmeFlow sandbox. All figures are illustrative.
+
+### StatementFlow AI
+
+<a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" alt="StatementFlow: a sample statement with a $20 discrepancy" width="100%"></a>
+
+Drop an $800 deposit and an $800 payment. The closing balance still matches. A [row check](./cases/statement.md) catches both.
+
+### TERRA · robot motion prediction
 
 **Does the best predictor change with the time horizon?** I compared two fixed rules on four PBench-Real recordings as a starting point for vision-language-action (VLA) research. No VLA model ran in this test.
 
@@ -30,50 +61,55 @@ Over 1,707 frames, I measured the distance between the predicted and observed gr
 
 </details>
 
-## VoiceAgent · HardCall
+### HardCall · voice interruption
 
 A caller interrupts the greeting to ask about tow truck **4819**. Can you hear all four digits? I use this example to show why an 8 kHz RTP gateway needs to clear queued speech when the caller takes the floor.
 
 [![HardCall: the same interruption with 920 ms of overlap and a 52 ms cutoff](./assets/voice.png)](https://hardcall.statementflow.win/#enterprise-b2b)
 
-[Listen to both clips](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP lab](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · Implementation available for scoped commercial evaluation
+The timings are settings for prerecorded examples, not production latency measurements. Implementation available for scoped commercial evaluation.
 
-The timings are settings for prerecorded examples, not production latency measurements.
-
-## Private product previews · zhishu, Traceleaf RAG & HardCall
+<details><summary>Private product previews · zhishu and Traceleaf RAG</summary>
 
 Try the examples in your browser. The two chats use fixed rules and fictional data, not a live model. The product code is private.
 
-<table>
-<tr>
-<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent harness</strong><p>At second 100, why must a request from second 105 be excluded? Move the clock forward to see when it counts.</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · Document Q&amp;A</strong><p>Compare cancellations at 17:59 and 18:00. Open the cited hotel policy to see why the fee changes.</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · Voice interruption</strong><p>Compare two recordings of a caller interrupting a greeting.</p></td>
-<td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu chat preview"></a></td>
-</tr>
-</table>
+- **[zhishu](https://traceleaf-lab.pages.dev/chat/zhishu/) · Agent harness.** At second 100, why must a request from second 105 be excluded? [Test the time-window rule](https://traceleaf-lab.pages.dev/work/zhishu/).
+- **[Traceleaf RAG](https://traceleaf-lab.pages.dev/chat/rag/) · Document Q&amp;A.** Compare cancellations at 17:59 and 18:00, then open the cited hotel policy. [Trace a ¥1,560 claim to the original table · 70 s](https://traceleaf-lab.pages.dev/work/).
 
-[Test the time-window rule](https://traceleaf-lab.pages.dev/work/zhishu/) · [Trace a ¥1,560 claim to the original table · 70 s](https://traceleaf-lab.pages.dev/work/)
+Do not upload customer files or credentials to the previews.
 
-For commercial evaluation, contact me with a fictional input and expected outcome. Do not upload customer files or credentials to the previews.
+</details>
 
-## Products
+## What I work on
 
-<table>
-<tr>
-<td width="50%" valign="top"><strong><a href="https://statementflow.win/#workbench">StatementFlow AI</a></strong><p>Reconcile bank statements.</p><a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" alt="StatementFlow: a sample statement with a $20 discrepancy"></a><p>Drop an $800 deposit and an $800 payment. The balance still matches. A <a href="./cases/statement.md">row check</a> catches both.</p><a href="https://statementflow.win/tools/ofx-qbo-to-csv">Convert QBO</a> · <a href="https://statementflow.win/tools/quickbooks-csv-fixer">Check CSV</a> · <a href="https://github.com/wangguode/statementflow-ai">GitHub</a></td>
-<td width="50%" valign="top"><strong><a href="https://pulse.statementflow.win/dashboard?sample=1">LaunchPulse</a></strong><p>Track a launch from listing to sale.</p><a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" alt="LaunchPulse Growth Overview: directory waves, revenue trend and priority queue in the sandbox"></a><p>Follow directory submissions, backlinks and orders in the AcmeFlow sandbox. All figures are illustrative.</p><a href="https://pulse.statementflow.win/dashboard?sample=1">Dashboard</a> · <a href="https://pulse.statementflow.win/tools/directory-finder">Directory finder</a> · <a href="https://pulse.statementflow.win/tools/channel-links">Link builder</a> · <a href="https://github.com/wangguode/launchpulse">GitHub</a></td>
-</tr>
-</table>
+- **AI / RAG:** document Q&amp;A with source citations, hybrid retrieval and evaluation harnesses.
+- **Voice AI:** 8 kHz RTP and FreeSWITCH gateways, full-duplex barge-in, streaming ASR / TTS pipelines.
+- **ERP and SQL validation:** row-level checks against a reference, join fan-out tests, schema-strict extraction.
+- **Financial document processing:** statement parsing, balance reconciliation, QuickBooks / Xero exports.
+
+## Tech stack
+
+Based on what is in my public repositories.
+
+| Area | Tools |
+| :-- | :-- |
+| Languages | Java 17, Python, TypeScript, JavaScript |
+| Back end | Spring Boot 3, Node.js, Cloudflare Workers, Cloudflare D1, SQLite |
+| Front end | Next.js 16, React 19, Tailwind CSS 4, Vite |
+| AI / voice | RAG (BM25 + dense retrieval), OpenAI-compatible APIs, FreeSWITCH, RTP / WebSocket |
+| Documents | pdf.js, OCR, OFX / QBO, XLSX and CSV exports |
 
 ## Writing
 
 - [How I built a verification loop for coding agents](https://dev.to/wangguode/self-healing-coding-agents-how-to-build-a-production-grade-harness-loop-with-mcp-48i9)
 - [Why we moved bank statement parsing into the browser](https://dev.to/wangguode/zero-upload-bank-statement-parsing-why-we-moved-pdf-extraction-100-client-side-1lhp)
+- [Production AI benchmark series](https://dev.to/wangguode) · [llm-prod-bench](https://github.com/wangguode/llm-prod-bench)
 - [Selected articles in Chinese · 知乎](./README.zh-CN.md#技术写作)
 
 ## Contact
 
 [Email me](mailto:hello@statementflow.win) about robot evaluation, voice or document workflows. A fictional input and the expected result are enough. Please keep customer files and credentials private.
 
-<img src="./assets/wechat-qr.png" width="132" alt="Wang Guo’s WeChat QR code">
+<img src="./assets/wechat-qr.png" width="132" alt="WeChat QR code">
 
 **WeChat** · Please mention GitHub and what you’re working on.
