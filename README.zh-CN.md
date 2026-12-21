@@ -46,7 +46,7 @@
 
 <table>
 <tr>
-<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent Harness</strong><p>现在才到第 100 秒，怎么把第 105 秒的请求也算进来了？移动时间窗口，看看哪些请求应该计入。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · 文档问答</strong><p>17:59 和 18:00 取消酒店订单，为什么只差一分钟就要收费？点开引用，核对酒店条款。</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · 语音打断</strong><p>听两段预录通话，对比来电人插话时系统何时停播。</p></td>
+<td width="50%"><strong><a href="https://traceleaf-lab.pages.dev/chat/zhishu/">zhishu</a> · Agent Harness</strong><p>现在是第 100 秒，为什么不能计入第 105 秒的请求？把时间往前拨，看看结果怎么变。</p><strong><a href="https://traceleaf-lab.pages.dev/chat/rag/">Traceleaf RAG</a> · 文档问答</strong><p>17:59 和 18:00 取消酒店订单，为什么只差一分钟就要收费？点开引用，核对酒店条款。</p><strong><a href="https://hardcall.statementflow.win/">HardCall</a> · 语音打断</strong><p>听两段预录通话，对比来电人插话时系统何时停播。</p></td>
 <td width="50%"><a href="https://traceleaf-lab.pages.dev/chat/zhishu/"><img src="./assets/zhishu-chat-089.png" alt="zhishu 对话预览"></a></td>
 </tr>
 </table>
@@ -60,7 +60,7 @@
 <table>
 <tr>
 <td width="50%" valign="top"><strong><a href="https://statementflow.win/#workbench">StatementFlow AI</a></strong><p>导出之前，先逐笔核对账单。</p><a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" alt="StatementFlow 工作台：一份有 20 美元差额的模拟账单"></a><p>我在实验中删掉一笔 800 美元的收入和一笔等额支出。余额仍然正确，<a href="./cases/statement.md">逐行核对</a>才找出漏掉的两笔。</p><a href="https://statementflow.win/tools/ofx-qbo-to-csv">转换 QBO</a> · <a href="https://statementflow.win/tools/quickbooks-csv-fixer">检查 CSV</a> · <a href="https://github.com/wangguode/statementflow-ai">GitHub</a></td>
-<td width="50%" valign="top"><strong><a href="https://pulse.statementflow.win/dashboard?sample=1">LaunchPulse</a></strong><p>从产品上架追踪到订单成交。</p><a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" alt="LaunchPulse 控制台首页：投放进度、收入趋势和待办队列"></a><p>在 AcmeFlow 示例工作区查看各批次的目录提交进度、已验证的外链和渠道带来的订单。图中均为模拟数据。</p><a href="https://pulse.statementflow.win/dashboard?sample=1">控制台首页</a> · <a href="https://pulse.statementflow.win/tools/channel-links">渠道链接</a> · <a href="https://github.com/wangguode/launchpulse">GitHub</a></td>
+<td width="50%" valign="top"><strong><a href="https://pulse.statementflow.win/dashboard?sample=1">LaunchPulse</a></strong><p>从产品上架追踪到订单成交。</p><a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" alt="LaunchPulse 控制台首页：投放进度、收入趋势和待办队列"></a><p>在 AcmeFlow 示例工作区查看各批次的目录提交进度、已验证的外链和渠道带来的订单。图中均为模拟数据。</p><a href="https://pulse.statementflow.win/dashboard?sample=1">控制台首页</a> · <a href="https://pulse.statementflow.win/tools/directory-finder">查找推广目录</a> · <a href="https://pulse.statementflow.win/tools/channel-links">渠道链接</a> · <a href="https://github.com/wangguode/launchpulse">GitHub</a></td>
 </tr>
 </table>
 
