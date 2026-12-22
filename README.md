@@ -1,39 +1,23 @@
 <h1 align="center">Wang Guo</h1>
 
 <p align="center">
-  <strong>Independent Java &amp; AI Engineer · AI Systems, Evaluation &amp; World Models</strong><br>
-  I build AI systems that have to be right, and I publish the checks: reproducible robot-motion baselines, code-asserted LLM benchmarks, voice barge-in labs and reconciled financial documents.
+  <strong>Independent Java &amp; AI engineer · World models and agent evaluation</strong><br>
+  I study what a robot will do next and build tools for checking what AI systems actually did.
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangguode/wangguode/blob/main/README.zh-CN.md">简体中文</a> ·
-  <a href="#selected-work">Selected work</a> ·
-  <a href="#writing--books">Writing &amp; books</a> ·
-  <a href="#what-i-work-on">Focus</a> ·
-  <a href="#contact">Contact</a>
+  <a href="./README.zh-CN.md">简体中文</a> · <a href="#research">Research</a> · <a href="#products">Products</a> · <a href="#voice-and-agents">Voice and agents</a> · <a href="#writing--books">Writing &amp; books</a> · <a href="#contact">Contact</a>
 </p>
 
-<p align="center">
-  Author of <em>OpenClaw 深度解析：从架构原理到 Agent 工程实践</em> (Tsinghua University Press, 2026) ·
-  28 articles on <a href="https://dev.to/wangguode">DEV.to</a> ·
-  <a href="https://www.zhihu.com/people/wang-guo-ha-53">知乎</a> ·
-  <a href="mailto:hello@statementflow.win">hello@statementflow.win</a>
-</p>
+<p align="center">Author of <em>OpenClaw 深度解析：从架构原理到 Agent 工程实践</em> (Tsinghua University Press) · <a href="https://dev.to/wangguode">DEV.to</a> · <a href="https://www.zhihu.com/people/wang-guo-ha-53">知乎</a> · <a href="mailto:hello@statementflow.win">hello@statementflow.win</a></p>
 
-## Proof you can check
+| Try an experiment | Check a document | Launch a product |
+| :-- | :-- | :-- |
+| [Predict the next half-second](https://terra.statementflow.win/) | [Find two missing $800 rows](./cases/statement.md) | [Choose a directory](https://pulse.statementflow.win/tools/directory-finder) |
 
-Everything below links to a live page or to code and data in a public repository.
+## Research
 
-| Claim | Where to check it |
-| :-- | :-- |
-| TERRA replays four recorded robot tasks (PBench-Real, 1,707 frames) and scores two fixed motion-prediction rules; at 15 frames (0.5 s), action tracking has the lower mean error on all four clips. No VLA model is run. | [Live replay](https://terra.statementflow.win/) · [Reproducibility notes](https://terra.statementflow.win/docs/reproducibility) · [Scoring code and data](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089) |
-| LLM and gateway benchmarks use deterministic, code-asserted probes instead of an LLM judge, and the probe scripts and raw result JSON are committed. | [llm-prod-bench](https://github.com/wangguode/llm-prod-bench) |
-| A bank statement can lose an $800 deposit and an $800 payment while the closing balance still matches; a row-level check finds both. | [Worked example](https://github.com/wangguode/wangguode/blob/main/cases/statement.md) · [StatementFlow workbench](https://statementflow.win/#workbench) |
-| A runnable FreeSWITCH / 8 kHz RTP lab shows why queued speech has to be cleared when a caller interrupts. | [Live clips](https://hardcall.statementflow.win/#enterprise-b2b) · [Lab code](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) |
-
-## Selected work
-
-### 1. TERRA · robot motion prediction
+### TERRA · Robot motion prediction
 
 **Does the best predictor change with the time horizon?** I compared two fixed rules on four PBench-Real recordings as a starting point for vision-language-action (VLA) research. No VLA model ran in this test.
 
@@ -44,68 +28,70 @@ Everything below links to a live page or to code and data in a public repository
 </tr>
 </table>
 
-[Replay the experiment](https://terra.statementflow.win/) · [Research](https://terra.statementflow.win/research) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Code](https://github.com/wangguode/terra-world-travel)
+[Replay the experiment](https://terra.statementflow.win/) · [Research](https://terra.statementflow.win/research) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Scoring code and data](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089)
 
 <details><summary>Method and earlier experiments</summary>
 
 Over 1,707 frames, I measured the distance between the predicted and observed gripper positions. On the block-sorting recording, the mean endpoint error for holding still vs following commands was 2.57 vs 4.26 mm at one frame, and 36.16 vs 12.12 mm at half a second. The 550 half-second windows in the block-sorting example overlap. They are not 550 independent trials.
 
-[Spatial memory](https://terra.statementflow.win/research/rollouts#sampling) · [DreamerV3 vs PPO](https://terra.statementflow.win/research/dreamer) · [Matterhorn flight](https://terra.statementflow.win/?flight=matterhorn)
+[Spatial memory](https://terra.statementflow.win/research/rollouts#sampling) · [DreamerV3 vs PPO](https://terra.statementflow.win/research/dreamer) · [Matterhorn flight](https://terra.statementflow.win/earth?flight=matterhorn)
 
 </details>
 
-### 2. llm-prod-bench · reproducible LLM benchmarks
+**Next experiment:** [LIBERO run checks](https://github.com/wangguode/terra-world-travel/blob/main/docs/libero-import.md) validate a record of ten resets for one simulated task. The offline tests check the workflow, not a policy’s performance.
 
-Deterministic, code-asserted probes for LLM APIs and gateways: ERP JSON extraction, code audit, tool calling, long-context noise, refusal and burst concurrency, plus gateway TTFT, caching and billing checks. Probe scripts and raw results are in the repository, and each suite is written up on DEV.to.
+**[llm-prod-bench](https://github.com/wangguode/llm-prod-bench)** · Can a model extract the right fields, call the right tool and ignore irrelevant context? I publish the test scripts and raw results so you can check each answer against a rule.
 
-[Repository](https://github.com/wangguode/llm-prod-bench) · [Benchmark articles on DEV.to](https://dev.to/wangguode)
+## Products
 
-### 3. HardCall · voice interruption
+<table>
+<tr>
+<td width="50%" valign="top">
+<strong><a href="https://statementflow.win/#workbench">StatementFlow AI</a></strong>
+<p><a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" width="100%" alt="StatementFlow · reconciliation"></a></p>
+<p>Before you export a bank statement, check both the balance and the individual rows. In <a href="./cases/statement.md">this example</a>, a missing deposit and payment cancel each other out.</p>
+<a href="https://statementflow.win/#workbench">Workbench</a> · <a href="https://statementflow.win/tools/ofx-qbo-to-csv">QBO converter</a> · <a href="https://statementflow.win/tools/quickbooks-csv-fixer">CSV checker</a> · <a href="https://github.com/wangguode/statementflow-ai">GitHub</a>
+</td>
+<td width="50%" valign="top">
+<strong><a href="https://pulse.statementflow.win/dashboard?sample=1">LaunchPulse</a></strong>
+<p><a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" width="100%" alt="LaunchPulse · Growth Overview"></a></p>
+<p>For independent makers: pick a directory, tag the landing page and compare channels. Direct UTM links rely on your site’s analytics. LaunchPulse counts clicks on tracked shortlinks. The dashboard and report use sample data.</p>
+<a href="https://pulse.statementflow.win/tools/directory-finder">Directory finder</a> · <a href="https://pulse.statementflow.win/tools/channel-links">Channel links</a> · <a href="https://pulse.statementflow.win/report?id=demo-acmeflow">Demo report</a> · <a href="https://github.com/wangguode/launchpulse">GitHub</a>
+</td>
+</tr>
+</table>
 
-A caller interrupts the greeting to ask about tow truck **4819**. Can you hear all four digits? I use this example to show why an 8 kHz RTP gateway needs to clear queued speech when the caller takes the floor.
+## Voice and agents
+
+### HardCall · Voice interruption
+
+Can you hear the tow truck number **4819** through the greeting? Listen to what changes when the gateway clears queued speech as soon as the caller interrupts.
 
 [![HardCall: the same interruption with 920 ms of overlap and a 52 ms cutoff](./assets/voice.png)](https://hardcall.statementflow.win/#enterprise-b2b)
 
-[Listen to both clips](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP lab](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein) · Implementation available for scoped commercial evaluation
+[Compare the recordings](https://hardcall.statementflow.win/#enterprise-b2b) · [Public FreeSWITCH / RTP experiment](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein)
 
-The timings are settings for prerecorded examples, not production latency measurements.
+The clips are prerecorded. The timings illustrate two playback settings, not production latency.
 
-### 4. StatementFlow AI · bank statements to verified Excel
+### zhishu and Traceleaf RAG
 
-Parse PDF bank statements, compare calculated and reported closing balances, and export Excel or QuickBooks / Xero CSV.
+**[zhishu · Agent harness](https://traceleaf-lab.pages.dev/chat/zhishu/)**
 
-<a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" alt="StatementFlow: a sample statement with a $20 discrepancy" width="100%"></a>
+At second 100, should the count include a request from second 105? [Move the clock](https://traceleaf-lab.pages.dev/work/zhishu/) to test the rule.
 
-[Workbench](https://statementflow.win/#workbench) · [QBO converter](https://statementflow.win/tools/ofx-qbo-to-csv) · [CSV checker](https://statementflow.win/tools/quickbooks-csv-fixer) · [Code](https://github.com/wangguode/statementflow-ai)
+**[Traceleaf · Document Q&A](https://traceleaf-lab.pages.dev/chat/rag/)**
 
-### 5. LaunchPulse · launch tracking
+Compare cancellations at 17:59 and 18:00. Open the cited hotel policy to see why one minute matters. [Watch a claim traced to its source · 70 s](https://traceleaf-lab.pages.dev/work/).
 
-Track a launch from a tagged URL to a channel report, with directory submissions, AEO checks and edge attribution on Cloudflare.
+[![zhishu · Chat preview](./assets/zhishu-chat-089.png)](https://traceleaf-lab.pages.dev/chat/zhishu/)
 
-<a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" alt="LaunchPulse Growth Overview: directory waves, revenue trend and priority queue in the sandbox" width="100%"></a>
-
-Follow directory submissions, backlinks and orders in the AcmeFlow sandbox. All figures are illustrative.
-
-[Dashboard sandbox](https://pulse.statementflow.win/dashboard?sample=1) · [Link builder](https://pulse.statementflow.win/tools/channel-links) · [Code](https://github.com/wangguode/launchpulse)
-
-<details><summary>Private product previews · zhishu and Traceleaf RAG</summary>
-
-Try the examples in your browser. The two chats use fixed rules and fictional data, not a live model. The product code is private.
-
-- **[zhishu](https://traceleaf-lab.pages.dev/chat/zhishu/) · Agent harness.** At second 100, why must a request from second 105 be excluded? [Test the time-window rule](https://traceleaf-lab.pages.dev/work/zhishu/).
-- **[Traceleaf RAG](https://traceleaf-lab.pages.dev/chat/rag/) · Document Q&amp;A.** Compare cancellations at 17:59 and 18:00, then open the cited hotel policy. [Trace a ¥1,560 claim to the original table · 70 s](https://traceleaf-lab.pages.dev/work/).
-
-Do not upload customer files or credentials to the previews.
-
-</details>
+Both chats use fictional inputs and fixed rules, not a live model. The three commercial implementations are private. For an evaluation, [send a fictional example and the expected result](mailto:hello@statementflow.win).
 
 ## Writing &amp; books
 
 **Book** · *OpenClaw 深度解析：从架构原理到 Agent 工程实践* (Tsinghua University Press, July 2026, ISBN 978-7-302-72157-4).
-<!-- [待补充：书籍购买链接（出版社或电商页面）] -->
-<!-- [待补充：Amazon KDP 电子书的书名与作者页链接] -->
 
-**Selected benchmark and engineering articles on [DEV.to](https://dev.to/wangguode)** (28 published)
+**Selected benchmark and engineering articles on [DEV.to](https://dev.to/wangguode)**
 
 - [Incremental Sync Still Answers from Deleted Docs: RAG Freshness, 25/25 Hard Deletes Missed](https://dev.to/wangguode/incremental-sync-still-answers-from-deleted-docs-rag-freshness-2525-hard-deletes-missed-6lj)
 - [Two purchase orders, three models, one wrong answer: reproducing 22% in SQLite](https://dev.to/wangguode/two-purchase-orders-three-models-one-wrong-answer-reproducing-22-in-sqlite-f77)
@@ -118,7 +104,7 @@ Do not upload customer files or credentials to the previews.
 
 **In Chinese on 知乎** · [Selected articles](https://github.com/wangguode/wangguode/blob/main/README.zh-CN.md#技术写作)
 
-## What I work on
+## Engineering notes
 
 - **World models and evaluation:** offline replay of recorded robot tasks, fixed baselines, per-window error scoring and reproducible checks.
 - **LLM benchmarking:** deterministic probes for RAG, structured output, tool calling, long context and gateways.
