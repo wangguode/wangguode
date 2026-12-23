@@ -1,102 +1,65 @@
-<h1 align="center">王果 · Wang Guo</h1>
+![Wang Guo 王果 · World Models / AI Agents](./assets/summit.png)
 
-<p align="center">
-  <strong>独立开发者 · 世界模型与智能体评测</strong><br>
-  我研究机器人执行动作后会发生什么，也做工具，帮人核对 AI 给出的答案和执行结果。
-</p>
+**AI 工程师、技术作者**　 ·　 [知乎 @王果ai](https://www.zhihu.com/people/wang-guo-ha-53)（1.2 万+ 关注者）　 ·　 [English](./README.md)
 
-<p align="center"><a href="./README.md">English</a> · <a href="#研究">研究</a> · <a href="#独立产品">独立产品</a> · <a href="#语音与智能体">语音与智能体</a> · <a href="#技术写作">技术写作</a> · <a href="#微信交流">微信交流</a></p>
+我主要研究**世界模型与具身智能**。我想弄清楚一个问题：机器人能否在行动前预判不同动作的后果？最近，我在 TERRA 里用真实机械臂的运动轨迹，为视觉语言动作模型（VLA）的评测建立基线。
 
-<p align="center">著有《OpenClaw 深度解析：从架构原理到 Agent 工程实践》（清华大学出版社） · <a href="https://dev.to/wangguode">DEV.to</a> · <a href="https://www.zhihu.com/people/wang-guo-ha-53">知乎</a> · <a href="mailto:hello@statementflow.win">hello@statementflow.win</a></p>
+我也做 Agent 和 Voice Agent 研发，关注**大模型评测与智能体决策**。例如，在长对话里插入一条无关信息，智能体还会选对工具吗？
 
-| 做个实验 | 核对账单 | 推广产品 |
-| :-- | :-- | :-- |
-| [预测机械臂的下半秒](https://terra.statementflow.win/) | [找出漏掉的两笔 800 美元](./cases/statement.md) | [筛选推广目录](https://pulse.statementflow.win/tools/directory-finder) |
+> **实验笔记 · 预测下一帧更准，半秒后呢？**
+>
+> 我用 PBench-Real 的积木分拣记录预测夹爪位置。预测下一帧时，保持原位比跟随指令更准，平均误差分别为 2.57 和 4.26 毫米。预测半秒后，结果反了过来：保持原位误差为 36.16 毫米，跟随指令只有 12.12 毫米。
+>
+> 这次只比较了两条简单规则。以后评测模型时，我会先问：要预测多远，才能看出动作指令的作用？
 
-## 研究
+### 著作与教材
 
-### TERRA · 机器人运动预测
+**《OpenClaw 深度解析：从架构原理到 Agent 工程实践》** · 著 · 清华大学出版社  
+以 OpenClaw 为例，拆解一个智能体如何接收任务、调用工具，再根据结果决定下一步。
 
-**把预测时间从一帧拉长到半秒，表现更好的方法会变吗？** 我在 PBench-Real 的四段真机记录上对比了两种固定规则，为视觉语言动作模型（VLA）研究建立参照。这次实验没有运行 VLA 模型。
+**《智能体设计架构与模式》** · 参编 · 人民邮电出版社  
+面向高校学生的教材，通过 Python 实验讲解智能体的运行循环、上下文管理与任务规划。
 
-<table>
-<tr>
-<td width="50%"><a href="https://terra.statementflow.win/"><img src="./assets/terra-089.jpg" alt="TERRA 真机积木分拣回放与夹爪运动预测误差"></a></td>
-<td width="50%"><strong>积木分拣 · 夹爪平均终点误差</strong><p><strong>下一帧</strong> · 保持原位更准，误差少约 1.69 毫米。</p><p><strong>半秒后</strong> · 跟随指令反超，误差少约 24.04 毫米。</p><a href="https://terra.statementflow.win/#method">误差是怎么算的？</a></td>
-</tr>
-</table>
+### 代表项目
 
-[真机回放与导出](https://terra.statementflow.win/) · [计分代码](https://github.com/wangguode/terra-world-travel/tree/main/public/experiments/089) · [团队评估](https://terra.statementflow.win/#teams)
+| 项目 | 简介 | 体验 |
+| :--- | :--- | :--- |
+| **TERRA** | 探索交互地球，体验物理仿真，用真实机械臂轨迹检验运动预测。 | [进入实验室](https://terra.statementflow.win/) |
+| **llm-prod-bench** | 复现大模型评测，检查长对话中的工具选择和信息提取是否准确。 | [查看评测](https://github.com/wangguode/llm-prod-bench) |
+| **LaunchPulse** | 帮独立开发者筛选推广渠道，追踪各渠道带来的注册和订单。 | [示例报表](https://pulse.statementflow.win/dashboard?sample=1) |
+| **StatementFlow AI** | 从银行账单提取交易明细，逐笔核对原文，找出差额再导出。 | [打开工作台](https://statementflow.win/#workbench) |
+| **zhishu** | 个人 AI 助手。调整问题中的时间限制，看看哪些信息会影响判断。 | [体验对话](https://traceleaf-lab.pages.dev/chat/zhishu/) |
+| **Traceleaf RAG** | 知识库问答。取消酒店订单只差一分钟，为什么要收费？点开引用核对条款。 | [查看引用](https://traceleaf-lab.pages.dev/chat/rag/) |
+| **HardCall** | 对比两段预录通话，听听用户插话时语音助手能否及时停下。 | [试听录音](https://hardcall.statementflow.win/#enterprise-b2b) |
 
-<details><summary>实验方法与早期研究</summary>
+zhishu 和 Traceleaf 的在线示例使用固定规则和虚构数据，方便你反复调整条件、核对结果。
 
-四段轨迹共 1,707 帧。以积木分拣为例，保持原位与跟随指令的平均终点误差，预测下一帧时分别是 2.57 和 4.26 毫米，预测半秒后分别是 36.16 和 12.12 毫米。积木分拣的半秒预测使用 550 个相互重叠的窗口，不等于做了 550 次独立实验。
+### 文章精选
 
-[空间记忆](https://terra.statementflow.win/research/rollouts#sampling) · [DreamerV3 与 PPO](https://terra.statementflow.win/research/dreamer) · [马特洪峰飞行](https://terra.statementflow.win/earth?flight=matterhorn)
-
-</details>
-
-**下一项实验**：[LIBERO 离线校验工具](https://github.com/wangguode/terra-world-travel/blob/main/docs/libero-import.md)检查同一仿真任务在 10 个初始状态下的运行记录。离线测试只验证流程，不代表策略成绩。
-
-**[llm-prod-bench](https://github.com/wangguode/llm-prod-bench)** · 模型提取的字段对不对？工具有没有调错？长上下文中的干扰会不会改变答案？用代码逐项判定，公开脚本与原始结果。
-
-## 独立产品
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<strong><a href="https://statementflow.win/#workbench">StatementFlow AI</a></strong>
-<p><a href="https://statementflow.win/#workbench"><img src="./assets/statementflow-workbench.png" width="100%" alt="StatementFlow 账单核对工作台"></a></p>
-<p>导出账单前，除了核对余额，还要逐行比对。<a href="./cases/statement.md">这个例子</a>删掉了一笔收入和一笔等额支出，余额仍完全正确。</p>
-<a href="https://statementflow.win/#workbench">工作台</a> · <a href="https://statementflow.win/tools/ofx-qbo-to-csv">转换 QBO</a> · <a href="https://statementflow.win/tools/quickbooks-csv-fixer">检查 CSV</a> · <a href="https://github.com/wangguode/statementflow-ai">GitHub</a>
-</td>
-<td width="50%" valign="top">
-<strong><a href="https://pulse.statementflow.win/dashboard?sample=1">LaunchPulse</a></strong>
-<p><a href="https://pulse.statementflow.win/dashboard?sample=1"><img src="./assets/launchpulse-dashboard.webp" width="100%" alt="LaunchPulse 控制台首页"></a></p>
-<p>帮助独立开发者选推广目录、生成渠道链接、比较获客效果。UTM 直链看落地页统计，追踪短链才在平台计点击。控制台和报告均为示例数据。</p>
-<a href="https://pulse.statementflow.win/tools/directory-finder">推广目录</a> · <a href="https://pulse.statementflow.win/tools/channel-links">渠道链接</a> · <a href="https://pulse.statementflow.win/report?id=demo-acmeflow">示例报告</a> · <a href="https://github.com/wangguode/launchpulse">GitHub</a>
-</td>
-</tr>
-</table>
-
-## 语音与智能体
-
-### HardCall · 语音打断
-
-来电人打断了开场白，问拖车派出去没有。你能听清编号 **4819** 吗？对比两段录音，听听语音网关清空播放队列前后的区别。
-
-[![HardCall 两组通话波形，左侧重叠 920 毫秒，右侧约 52 毫秒停止播放](./assets/voice.png)](https://hardcall.statementflow.win/#enterprise-b2b)
-
-[对比两段录音](https://hardcall.statementflow.win/#enterprise-b2b) · [FreeSWITCH / RTP 公开实验](https://github.com/wangguode/ai-agent-voice/tree/main/01-voice-agent-rtp-bargein)
-
-两段通话为预录样例，时间是演示参数，不是线上延迟实测值。
-
-### zhishu 与 Traceleaf RAG
-
-**[zhishu · 个人助手](https://traceleaf-lab.pages.dev/chat/zhishu/)**
-
-现在是第 100 秒，为什么不能计入第 105 秒的请求？[调整时间](https://traceleaf-lab.pages.dev/work/zhishu/)，核对规则。
-
-**[Traceleaf · 文档问答](https://traceleaf-lab.pages.dev/chat/rag/)**
-
-17:59 和 18:00 取消酒店订单，为什么只差一分钟就要收费？打开引用核对条款。[从 1,560 元报销额查回制度原表 · 70 秒旁白录屏](https://traceleaf-lab.pages.dev/work/)。
-
-[![zhishu · 对话预览](./assets/zhishu-chat-089.png)](https://traceleaf-lab.pages.dev/chat/zhishu/)
-
-两个聊天预览使用固定规则和虚构数据，不调用在线模型。三个产品的商业实现保持私有。需要评估时，可以[提供一个虚构输入和预期结果](mailto:hello@statementflow.win)。
-
-## 技术写作
-
-我在[知乎 @王果ai](https://www.zhihu.com/people/wang-guo-ha-53) 记录智能体工程实践。
+我主理知乎专栏《AI 深水区：LLM 到 Agent 理论实践》，也在 [DEV.to](https://dev.to/wangguode) 分享英文实验笔记。
 
 - [Graph Engineering 刷屏了，但先问一个问题：你的 Agent Loop 收敛过吗？](https://zhuanlan.zhihu.com/p/2064476217709949350)
 - [从“能聊”到“能干”：Function Calling、MCP 与 Anthropic Skills](https://zhuanlan.zhihu.com/p/78345307884)
 - [Harness Engineering 和 Loop Engineering](https://zhuanlan.zhihu.com/p/2051682264325546663)
 
-## 微信交流
+<details>
+<summary>英文文章 · 8 篇模型评测与工程实践</summary>
 
-欢迎[发邮件](mailto:hello@statementflow.win)讨论机器人评测、语音交互或文档处理。提供一个虚构的输入和预期结果即可，请勿发送客户文件或密钥。
+- [Incremental Sync Still Answers from Deleted Docs: RAG Freshness, 25/25 Hard Deletes Missed](https://dev.to/wangguode/incremental-sync-still-answers-from-deleted-docs-rag-freshness-2525-hard-deletes-missed-6lj)
+- [Two purchase orders, three models, one wrong answer: reproducing 22% in SQLite](https://dev.to/wangguode/two-purchase-orders-three-models-one-wrong-answer-reproducing-22-in-sqlite-f77)
+- [My AI code review benchmark counted two false positives. I can't prove either one.](https://dev.to/wangguode/my-ai-code-review-benchmark-counted-two-false-positives-i-cant-prove-either-one-1odm)
+- [Structured Output &amp; Function Calling Under Stress: 5 Production Failure Modes Across 201 Calls](https://dev.to/wangguode/structured-output-function-calling-under-stress-5-production-failure-modes-across-201-calls-62e)
+- [Benchmarking 4 Chinese Flagship LLMs Under Real Agent Load (16 Deterministic Production Tests)](https://dev.to/wangguode/benchmarking-4-chinese-flagship-llms-under-real-agent-load-16-deterministic-production-tests-32eh)
+- [Production MaaS Gateway Benchmark: Streaming TTFT, 100-Way Burst Concurrency &amp; Token Billing Quirks](https://dev.to/wangguode/production-maas-gateway-benchmark-streaming-ttft-100-way-burst-concurrency-token-billing-quirks-1cm1)
+- [Why Turn-Based Voice AI Feels Broken: Building a 52ms Barge-In Loop (HardCall)](https://dev.to/wangguode/why-turn-based-voice-ai-feels-broken-building-a-52ms-barge-in-loop-hardcall-9pc)
+- [Zero-Upload Bank Statement Parsing: Why We Moved PDF Extraction 100% Client-Side](https://dev.to/wangguode/zero-upload-bank-statement-parsing-why-we-moved-pdf-extraction-100-client-side-1lhp)
 
-<img src="./assets/wechat-qr.png" width="132" alt="王果微信二维码">
+</details>
 
-加微信请备注 **GitHub + 你的研究或产品方向**。
+### 联系我
+
+欢迎聊世界模型、智能体评测或产品合作。遇到 AI 反复答错的问题，也可以发我一个脱敏示例和你期待的答案。
+
+[zhangsanx34@gmail.com](mailto:zhangsanx34@gmail.com)　·　加微信请备注 GitHub 和你感兴趣的方向。
+
+<img src="./assets/wechat-qr.png" width="132" alt="王果的微信二维码">
