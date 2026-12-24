@@ -29,10 +29,10 @@ A university textbook with Python labs on agent loops, context management and ta
 | **LaunchPulse** | Find channels to promote your app and compare signups and sales. | [Sample report](https://pulse.statementflow.win/dashboard?sample=1) |
 | **StatementFlow AI** | Extract transactions, verify them against the statement and export. | [Workbench](https://statementflow.win/#workbench) |
 | **zhishu** | Change a time limit to see how a personal AI assistant adapts. | [Try chat](https://traceleaf-lab.pages.dev/chat/zhishu/) |
-| **Traceleaf RAG** | Can a minute change a cancellation fee? Check the cited hotel policy. | [View citations](https://traceleaf-lab.pages.dev/chat/rag/) |
+| **Traceleaf RAG** | Explore usage reports, ask a question and follow citations to the source text. | [Open workspace](https://traceleaf-lab.pages.dev/workspace/) |
 | **HardCall** | Hear how a voice agent handles interruptions in two recordings. | [Listen](https://hardcall.statementflow.win/#enterprise-b2b) |
 
-The zhishu and Traceleaf demos use fixed rules and fictional data so you can vary the inputs and check the results.
+zhishu uses fixed rules and fictional data. Traceleaf shows sample reports and searches documents in your browser without uploading them.
 
 ### Selected writing
 

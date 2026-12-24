@@ -29,10 +29,10 @@
 | **LaunchPulse** | 帮独立开发者筛选推广渠道，追踪各渠道带来的注册和订单。 | [示例报表](https://pulse.statementflow.win/dashboard?sample=1) |
 | **StatementFlow AI** | 从银行账单提取交易明细，逐笔核对原文，找出差额再导出。 | [打开工作台](https://statementflow.win/#workbench) |
 | **zhishu** | 个人 AI 助手。调整问题中的时间限制，看看哪些信息会影响判断。 | [体验对话](https://traceleaf-lab.pages.dev/chat/zhishu/) |
-| **Traceleaf RAG** | 知识库问答。取消酒店订单只差一分钟，为什么要收费？点开引用核对条款。 | [查看引用](https://traceleaf-lab.pages.dev/chat/rag/) |
+| **Traceleaf RAG** | 查看知识库运营报表，向文档提问，点击引用定位到原文。 | [体验知识库](https://traceleaf-lab.pages.dev/workspace/) |
 | **HardCall** | 对比两段预录通话，听听用户插话时语音助手能否及时停下。 | [试听录音](https://hardcall.statementflow.win/#enterprise-b2b) |
 
-zhishu 和 Traceleaf 的在线示例使用固定规则和虚构数据，方便你反复调整条件、核对结果。
+zhishu 使用固定规则和虚构数据。Traceleaf 展示示例报表，文档只在浏览器内检索，不会上传。
 
 ### 文章精选
 
