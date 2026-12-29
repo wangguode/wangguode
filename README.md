@@ -1,6 +1,6 @@
-![Wang Guo 王果 · World Models / AI Agents](./assets/summit.png)
+![Wang Guo · World Models / AI Agents](./assets/summit.png)
 
-**AI engineer and technical author**　 ·　 [Zhihu @王果ai](https://www.zhihu.com/people/wang-guo-ha-53) (12,000+ followers)　 ·　 [简体中文](./README.zh-CN.md)
+**AI engineer and technical author**　 ·　 [Zhihu](https://www.zhihu.com/people/wang-guo-ha-53 (12,000+ followers)　 ·　 [简体中文](./README.zh-CN.md)
 
 I study **world models and embodied AI**. Can a robot predict the consequences of different actions before it moves? In TERRA, I use recordings of real robot arms to build baselines for evaluating vision-language-action (VLA) models.
 
